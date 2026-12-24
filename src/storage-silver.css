@@ -60,3 +60,6 @@
 .journal-shell .final-home-hero .interior-hero-actions a.interior-hero-cta:not(.interior-hero-request) { color:#202124; font-size:clamp(17px,1.35vw,21px); font-weight:700; gap:14px; }
 .journal-shell .final-home-hero .interior-hero-actions a.interior-hero-cta:not(.interior-hero-request)>span:last-child { color:#ce2634; font-size:24px; }
 /* White text is preserved on the primary red CTA itself. */
+/* The current interior name is part of the photograph, not a separate page row. */
+.journal-shell .final-home-hero .interior-hero-images>.interior-review-caption { position:absolute; z-index:4; left:clamp(14px,5vw,76px); bottom:clamp(10px,2vw,28px); right:auto; order:0; display:block; min-height:0; width:auto; max-width:calc(100% - 28px); margin:0; padding:0; background:transparent; color:#fff; font:650 clamp(12px,1.15vw,16px)/1.4 'Walenza Manrope',Manrope,Arial,sans-serif; text-shadow:0 1px 3px #000,0 1px 7px #000e,0 0 2px #000; -webkit-text-stroke:.15px #252525; pointer-events:none; }
+@media(max-width:767px) { .journal-shell .final-home-hero .interior-hero-images>.interior-review-caption { left:14px; bottom:10px; font-size:12px; } }

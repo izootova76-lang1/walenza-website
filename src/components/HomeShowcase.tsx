@@ -128,13 +128,13 @@ export default function HomeShowcase({ onContact }: { onContact: OpenContact }) 
     <img ref={element => { images.current[index] = element; }} src={assetUrl(`/images/interior-carousel-dec/${slide.id}-large.webp`)} width={slide.width} height={slide.height} alt={slide.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'low'} decoding="async" />
    </picture>)}
    {overlay && <p className="interior-hero-motto"><span>Дом начинается</span>{' '}<span>с ваших идей</span></p>}
+   <p className="interior-review-caption">{slides[active].title} · Интерьерная идея</p>
   </div>
   <div className="interior-hero-shade" aria-hidden="true" />
   <div className="interior-hero-copy">
    <h1>Кухни и шкафы на заказ в Москве</h1>
    <div className="interior-hero-actions"><Link className="button interior-hero-cta" to="/kitchens">Смотреть кухни <Arrow /></Link></div>
   </div>
-  <p className="interior-review-caption">{slides[active].title} · Интерьерная идея</p>
   <div className="interior-hero-controls">
    <div className="interior-hero-arrows"><button type="button" aria-label="Предыдущий интерьер" aria-controls={slidesId} onClick={() => move(-1)}>←</button><button type="button" aria-label="Следующий интерьер" aria-controls={slidesId} onClick={() => move(1)}>→</button></div>
    <div className="interior-hero-dots" role="group" aria-label="Выбрать интерьер">{slides.map((slide, index) => <button type="button" key={slide.id} aria-label={`Показать интерьер ${index + 1}`} aria-pressed={index === active} aria-controls={slidesId} onClick={() => manual(index)}><span /></button>)}</div>
