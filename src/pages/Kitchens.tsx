@@ -12,6 +12,7 @@ export function Kitchens({ onContact }: { onContact: OpenContact }) {
     <div className="approved-kitchen-grid">
       {approvedKitchens.map(model => <KitchenTile key={model.id} model={model} />)}
     </div>
+    <p className="approved-catalog-note">В каталоге представлены визуализации кухонь. Материалы, оттенки и комплектацию выбранного проекта уточняют в салоне.</p>
     <CatalogCTA onContact={onContact} context="Каталог кухонь" />
   </div>;
 }

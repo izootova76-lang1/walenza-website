@@ -18,7 +18,14 @@ export function Header({ onContact }: { onContact: OpenContact }) {
  </div><nav id="main-navigation" className={`main-nav ${open ? 'is-open' : ''}`} aria-label="Основная навигация" onKeyDown={event => { if (event.key === 'Escape') { setOpen(false); toggleRef.current?.focus(); } }}><div className="container nav-inner">{primaryNavigation.map(item => <NavLink key={item.path} to={item.path}>{item.label}</NavLink>)}<div className="mobile-secondary-nav"><Link to="/about">О салоне</Link><Link to="/promotions">Акции</Link></div></div></nav></header></>;
 }
 export function Footer() {
- return <footer className="site-footer journal-footer"><div className="container"><div className="footer-main"><div><Brand /><p>Кухни, шкафы и мебель по индивидуальному заказу.</p></div><div className="footer-links">{navigation.filter(item => item.path !== '/').map(item => <Link key={item.path} to={item.path}>{item.label}</Link>)}</div><div className="footer-contacts"><a href={contacts.phoneHref}>{contacts.phone}</a><a href={contacts.extraPhoneHref}>{contacts.extraPhone}</a><p>{contacts.address}</p><p>{contacts.hours}</p>{contacts.emails.map(email => <a key={email} href={`mailto:${email}`}>{email}</a>)}<a href={contacts.vkUrl} target="_blank" rel="noopener noreferrer">ВКонтакте <Arrow /></a><Link to="/contacts" className="text-link">Способы связи <Arrow /></Link></div></div><details className="footer-review-status"><summary>О каталоге и материалах <span aria-hidden="true">+</span></summary><p>В каталоге представлены визуализации кухонь. Материалы, оттенки и комплектацию выбранного проекта уточняют в салоне. Изображения образцов иллюстрируют фактуры. Наличие предложений уточняйте в салоне.</p></details><nav className="footer-legal" aria-label="Правовые документы"><Link to="/privacy">Политика обработки персональных данных</Link><Link to="/consent">Согласие на обработку данных</Link></nav><div className="footer-bottom"><span>WALENZA · Мебель на заказ</span></div></div></footer>;
+ return <footer className="site-footer journal-footer"><div className="container">
+  <div className="footer-main">
+   <div><Brand /><p className="footer-description">Кухни, шкафы и мебель<br />по индивидуальному заказу.</p></div>
+   <div className="footer-links">{navigation.filter(item => item.path !== '/').map(item => <Link key={item.path} to={item.path}>{item.label}</Link>)}</div>
+   <div className="footer-contacts"><a href={contacts.phoneHref}>{contacts.phone}</a><a href={contacts.extraPhoneHref}>{contacts.extraPhone}</a><p>{contacts.address}</p><p>{contacts.hours}</p>{contacts.emails.map(email => <a key={email} href={`mailto:${email}`}>{email}</a>)}<a href={contacts.vkUrl} target="_blank" rel="noopener noreferrer">ВКонтакте <Arrow /></a><Link to="/contacts" className="text-link">Способы связи <Arrow /></Link></div>
+  </div>
+  <nav className="footer-legal" aria-label="Правовые документы"><Link to="/privacy">Политика конфиденциальности</Link><Link to="/consent">Согласие на обработку персональных данных</Link></nav>
+ </div></footer>;
 }
 export function ScrollAndTitle() {
  const { pathname, search, hash } = useLocation();

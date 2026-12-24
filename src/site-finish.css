@@ -21,3 +21,18 @@
  .journal-shell .final-home-hero.hero-overlay-study .interior-hero-copy h1 { font-size:22px; }
 }
 @media(max-width:350px) { .journal-shell .final-home-hero .interior-hero-copy { height:174px; } }
+/* Compact footer: useful links, without duplicate captions or separator rows. */
+.journal-shell .journal-footer { padding-block:32px 18px; }
+.journal-shell .journal-footer .footer-main { padding-bottom:12px; }
+.journal-shell .journal-footer .footer-description { margin:16px 0 0; max-width:none; font:500 18px/1.5 'Walenza Manrope',Manrope,Arial,sans-serif; letter-spacing:0; color:#fff; }
+.journal-shell .journal-footer .footer-legal { align-items:center; gap:4px 28px; padding:4px 0 0; border:0; font-size:14px; line-height:1.5; }
+.journal-shell .journal-footer .footer-legal a { display:inline-flex; align-items:center; min-height:44px; color:#fff; text-decoration:none; }
+.journal-shell .journal-footer .footer-legal a:hover { color:#fff; text-decoration:underline; text-underline-offset:4px; }
+.journal-shell .journal-footer .footer-legal a:focus-visible { outline:2px solid #fff; outline-offset:4px; border-radius:2px; }
+.approved-catalog-note { margin:16px 0 0; font-size:14px; line-height:1.5; color:#55585e; }
+@media(max-width:650px) {
+ .journal-shell .journal-footer { padding-top:28px; }
+ .journal-shell .journal-footer .footer-main { gap:20px; padding-bottom:8px; }
+ .journal-shell .journal-footer .footer-description { font-size:17px; }
+ .journal-shell .journal-footer .footer-legal { display:grid; grid-template-columns:minmax(0,1fr); gap:0; }
+}
