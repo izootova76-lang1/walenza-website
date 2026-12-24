@@ -63,3 +63,8 @@
 /* The current interior name is part of the photograph, not a separate page row. */
 .journal-shell .final-home-hero .interior-hero-images>.interior-review-caption { position:absolute; z-index:4; left:clamp(14px,5vw,76px); bottom:clamp(10px,2vw,28px); right:auto; order:0; display:block; min-height:0; width:auto; max-width:calc(100% - 28px); margin:0; padding:0; background:transparent; color:#fff; font:650 clamp(12px,1.15vw,16px)/1.4 'Walenza Manrope',Manrope,Arial,sans-serif; text-shadow:0 1px 3px #000,0 1px 7px #000e,0 0 2px #000; -webkit-text-stroke:.15px #252525; pointer-events:none; }
 @media(max-width:767px) { .journal-shell .final-home-hero .interior-hero-images>.interior-review-caption { left:14px; bottom:10px; font-size:12px; } }
+/* The catalogue photo opens the model; a separate, accessible control enlarges the photo. */
+.journal-shell .kitchen-tile-photo>.compact-enlarge { position:absolute; z-index:3; right:8px; bottom:8px; width:44px; height:44px; border:0; border-radius:3px; background:#ffffffe8; color:#303338; opacity:0; transition:opacity .15s; }
+.journal-shell .kitchen-tile-photo:hover>.compact-enlarge,.journal-shell .kitchen-tile-photo:focus-within>.compact-enlarge { opacity:1; }
+.journal-shell .kitchen-tile-photo>.compact-enlarge:focus-visible { opacity:1; outline:2px solid #ce2634; outline-offset:2px; }
+@media(hover:none),(max-width:767px) { .journal-shell .kitchen-tile-photo>.compact-enlarge { opacity:1; } }
