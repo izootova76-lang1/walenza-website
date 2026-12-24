@@ -28,3 +28,35 @@
  .journal-shell .storage-editorial .storage-visual-caption h3 { font-size:23px; padding-left:10px; }
  .journal-shell .storage-visual-caption h3::before { height:20px; }
 }
+
+/* Light neutral surfaces, December 24. Furniture samples and the scarlet accent stay unchanged. */
+.journal-shell { --site-surface:#dadde0; --site-surface-ink:#303338; --site-surface-border:#a8adb2; }
+.journal-shell :is(.journal-header-top,.journal-footer,.journal-menu-dialog,.contact-strip,.customer-reviews-shelf,.customer-pocket-page .pilot-guide-heading,.customer-pocket-page .customer-pocket,.interior-hero-controls) { background:var(--site-surface); color:var(--site-surface-ink); }
+.journal-shell :is(.journal-header-top,.journal-footer) .brand-logo img { filter:brightness(0); opacity:.82; }
+.journal-shell .journal-header-top :is(.journal-desktop-nav a,.journal-menu-toggle) { color:var(--site-surface-ink); }
+.journal-shell .journal-desktop-nav a::after { background:currentColor; }
+.journal-shell .journal-menu-toggle { border-left-color:var(--site-surface-border); }
+.journal-shell .journal-footer :is(p,.footer-description,.footer-links a,.footer-contacts>a,.footer-legal a,.footer-bottom,.text-link) { color:var(--site-surface-ink); }
+.journal-shell .journal-footer :is(.footer-links a,.footer-legal a,.text-link):hover { color:#202124; }
+.journal-shell .journal-footer .footer-legal a:focus-visible { outline-color:var(--site-surface-ink); }
+.journal-shell .journal-menu-dialog :is(h2,.pilot-close,nav a,.pilot-menu-contacts a,.pilot-menu-contacts p,.journal-menu-preview>span,.journal-menu-actions .text-link) { color:var(--site-surface-ink); }
+.journal-shell .journal-menu-dialog :is(.pilot-close,nav a,.pilot-menu-contacts) { border-color:var(--site-surface-border); }
+.journal-shell .journal-menu-dialog nav a:is(:hover,.active),.journal-shell .journal-menu-dialog .journal-menu-actions .text-link:hover { color:#202124; }
+.journal-shell .journal-menu-dialog :is(a,button):focus-visible { outline-color:var(--site-surface-ink); }
+.journal-shell .contact-strip :is(h2,p,.text-link),.journal-shell .contact-strip .text-link:hover { color:var(--site-surface-ink); }
+.journal-shell .contact-strip { --secondary-transition-color:var(--site-surface-ink); }
+.journal-shell .customer-reviews-shelf h2 { color:var(--site-surface-ink); }
+.journal-shell .customer-reviews-shelf :is(button,[tabindex]):focus-visible { outline-color:var(--site-surface-ink); }
+.journal-shell .customer-review-pocket-edge { background:#b9bec3; border-color:var(--site-surface-border); }
+.journal-shell .customer-review-dots span { background:#70757a; }
+.journal-shell .customer-review-dots button[aria-pressed=true] span { background:var(--site-surface-ink); }
+.journal-shell .interior-hero-controls button { color:var(--site-surface-ink); border-color:var(--site-surface-border); background:transparent; }
+.journal-shell .interior-hero-controls button:hover { background:#c7cacf; }
+.journal-shell .interior-hero-controls button:focus-visible { outline-color:var(--site-surface-ink); }
+.journal-shell .interior-hero-dots button span { background:#70757a; }
+.journal-shell .interior-hero-dots button[aria-pressed=true] span { background:var(--site-surface-ink); }
+.journal-shell .pocket-front { background:linear-gradient(#d0d3d6,#c0c4c8); border-color:var(--site-surface-border); }
+.journal-shell .pocket-back { background:#c0c4c8; border-color:var(--site-surface-border); }
+.journal-shell .final-home-hero .interior-hero-actions a.interior-hero-cta:not(.interior-hero-request) { color:#202124; font-size:clamp(17px,1.35vw,21px); font-weight:700; gap:14px; }
+.journal-shell .final-home-hero .interior-hero-actions a.interior-hero-cta:not(.interior-hero-request)>span:last-child { color:#ce2634; font-size:24px; }
+/* White text is preserved on the primary red CTA itself. */

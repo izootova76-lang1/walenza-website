@@ -132,8 +132,7 @@ export default function HomeShowcase({ onContact }: { onContact: OpenContact }) 
   <div className="interior-hero-shade" aria-hidden="true" />
   <div className="interior-hero-copy">
    <h1>Кухни и шкафы на заказ в Москве</h1>
-   <div className="interior-hero-actions"><Link className="button interior-hero-cta" to="/kitchens">Смотреть кухни <Arrow /></Link>
-   <button type="button" className="button interior-hero-cta interior-hero-request" onClick={() => { setPaused(true); onContact({ kind: 'request', context: 'Индивидуальный проект' }); }}>Оставить заявку <Arrow /></button></div>
+   <div className="interior-hero-actions"><Link className="button interior-hero-cta" to="/kitchens">Смотреть кухни <Arrow /></Link></div>
   </div>
   <p className="interior-review-caption">{slides[active].title} · Интерьерная идея</p>
   <div className="interior-hero-controls">
