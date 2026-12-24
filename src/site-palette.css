@@ -1,0 +1,99 @@
+/* Shared UI palette. Media, sample colour matrices and swatch fills are never altered. */
+.journal-shell { --site-graphite:#55585e; --site-accent:#ce2634; --accent:var(--site-accent); --accent-soft:#f1f2f3; --editorial-accent:var(--site-graphite); }
+.journal-shell .editorial-page { --editorial-accent:var(--site-graphite); }
+.journal-shell :is(.journal-header-top,.journal-footer,.journal-menu-dialog,.contact-strip,.customer-reviews-shelf,.customer-pocket-page .pilot-guide-heading,.customer-pocket-page .customer-pocket,.interior-hero-controls) { background:var(--site-graphite); }
+.journal-shell .journal-footer :is(p,.footer-bottom) { color:#f1f2f3; }
+.journal-shell .journal-menu-dialog nav a.active,
+.journal-shell .journal-menu-dialog nav a:hover { color:#fff; text-decoration:underline; text-underline-offset:7px; text-decoration-thickness:1px; }
+.journal-shell .journal-menu-dialog :is(a,button):focus-visible { outline-color:#fff; }
+.journal-shell .journal-menu-dialog .journal-menu-actions .text-link { color:#fff; }
+.journal-shell .journal-menu-dialog .journal-menu-actions .text-link>span { color:inherit; }
+
+/* One shared order entry in the existing non-sticky contact row. */
+.journal-shell .journal-header-contacts { grid-template-columns:minmax(0,1fr) auto auto auto; grid-template-areas:'address order hours phones'; gap:20px; padding-block:8px; }
+.journal-header-contacts .header-location { grid-area:address; }
+.journal-header-contacts .header-hours { grid-area:hours; }
+.journal-header-contacts .journal-header-phones { grid-area:phones; }
+.journal-shell .header-order-button { grid-area:order; justify-self:start; width:fit-content; min-height:46px; padding:10px 16px; gap:12px; font-size:15px; font-weight:650; white-space:nowrap; }
+.journal-shell .header-order-button>span:last-child { min-width:28px; min-height:24px; padding-left:10px; }
+@media(min-width:1200px) {
+ .journal-shell .journal-desktop-nav { gap:18px; }
+ .journal-shell .journal-desktop-nav a { font-size:15px; line-height:1.3; white-space:nowrap; }
+ .journal-shell .journal-header-bar { gap:24px; }
+}
+@media(min-width:761px) and (max-width:1199px) {
+ .journal-shell .journal-header-contacts { grid-template-columns:minmax(0,1fr) auto auto; grid-template-areas:'address order hours' 'phones phones phones'; gap:4px 20px; }
+}
+@media(max-width:760px) {
+ .journal-shell .journal-header-contacts { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:'address address' 'order hours' 'phones phones'; gap:4px 10px; padding-block:8px 0; }
+ .journal-header-contacts .header-hours { justify-self:end; align-items:center; padding-top:0; }
+ .journal-header-contacts .header-hours .contact-icon { margin-top:0; }
+ .journal-shell .header-order-button { min-height:44px; margin-block:3px; padding:9px 16px; font-size:14px; }
+}
+
+/* Primary actions are scarlet; outlined and light secondary actions remain neutral. */
+.journal-shell .button:not(.light) { background:var(--site-accent); border-color:var(--site-accent); color:#fff; }
+.journal-shell .button:not(.light):not(:disabled):hover { background:#b51f2b; border-color:#b51f2b; color:#fff; }
+.journal-shell .button:disabled { background:#e2e4e6; border-color:#e2e4e6; color:#62666b; }
+.journal-shell :is(a,button,summary,select,input,textarea):focus-visible { outline-color:var(--site-accent); }
+.journal-shell .button.light { background:#fff; color:#333639; border-color:#d4d7da; }
+.journal-shell .button.light:hover { background:#f1f2f3; color:#333639; border-color:#999da2; }
+.journal-shell .contact-editorial-actions .button.contact-director-action { color:#333639; background:#fff; border-color:#85898e; }
+.journal-shell .contact-editorial-actions .button.contact-director-action:hover { color:#333639; background:#f1f2f3; }
+.journal-shell .interior-hero .interior-hero-actions .interior-hero-cta { background:var(--site-accent); border-color:var(--site-accent); color:#fff; }
+.journal-shell .interior-hero .interior-hero-actions .interior-hero-request { background:transparent; color:#333639; border-color:#85898e; }
+.journal-shell .interior-review-caption { color:#55585e; }
+.journal-shell .quick-contact-trigger { background:var(--site-graphite); border-color:#fff9; color:#fff; }
+
+/* Neutral text, including selected states: red is reserved for rules and controls. */
+.journal-shell :is(.salon-dealer,.contact-map-address,.contact-action-link,.contact-editorial-map a,.storage-model-details,.materials-choice-hint,.materials-close,.legal-draft-label,.legal-page h1,.legal-page a:not(.text-link),.local-request-dialog h2,.local-form-consent a,.local-form-error,.customer-review-card p,.customer-review-controls>button) { color:#333639; }
+.journal-shell :is(.materials-choice[aria-expanded=true] h2,.materials-choice:hover h2,.materials-single-disclosures summary:hover,.material-card.is-selected,.pilot-image-mode button[aria-pressed=true],.pilot-active-filters button,.pilot-topic-tabs button[aria-selected=true],.journal-service-details details[open]>summary,.journal-care-guides details[open]>summary,.storage-direction-card:hover h2,.kitchen-direction-card:hover h2,.kitchen-editorial .pilot-model-main:hover h3,.text-link:hover) { color:#333639; }
+.journal-shell :is(.text-link>span:last-child,.storage-direction-caption>.arrow,.storage-directions-back>span,.kitchen-direction-caption>.arrow,.kitchen-directions-back>span,.kitchen-editorial .card-caption>.arrow,.materials-choice-caption>.arrow,.contact-editorial-detail>.contact-icon,.quick-contact-panel .contact-icon,.quick-contact-vk,.editorial-icon,.contact-detail .contact-icon) { color:var(--site-graphite); }
+.journal-shell :is(.text-link,.materials-close):hover { border-color:var(--site-graphite); }
+.journal-shell :is(.button>span:last-child,.contact-strip .text-link,.contact-strip .text-link>span:last-child,.journal-footer .text-link,.journal-footer .text-link>span:last-child) { color:inherit; }
+.journal-shell .customer-review-quote { color:var(--site-graphite); }
+.journal-shell :is(.local-form-notice,.legal-draft-notice) { background:#f3f4f5; color:#44484d; border-left-color:var(--site-accent); }
+.journal-shell .local-request-form input:is([type=checkbox],[type=radio]) { accent-color:var(--site-accent); }
+.journal-shell .local-form-field input[aria-invalid=true] { border-color:var(--site-accent); }
+
+/* Large pocket surfaces stay graphite instead of becoming red panels. */
+.journal-shell .about-compact-page { --about-wine:var(--site-graphite); }
+.journal-shell :is(.compact-kitchen-sample,.compact-storage-sample) { --compact-wine:var(--site-accent); }
+.journal-shell :is(.customer-pocket-page,.customer-pocket-page .customer-pocket) { --pocket-wine:var(--site-graphite); }
+.journal-shell .pocket-tabs>button[aria-expanded=true] :is(.pocket-folder-front,.pocket-folder-back) { background:#72767c; border-color:#a8acb1; }
+.journal-shell .pocket-front { background:linear-gradient(#64686e,#55585e); border-color:#85898e; }
+.journal-shell .pocket-back { border-color:#85898e; }
+.journal-shell :is(.pocket-disclosure-mark,.pocket-care-tiles button[aria-pressed=true]>.editorial-icon,.pocket-care-tiles button[aria-pressed=true]>span:last-child,.pocket-faq-card[open]>summary,.pocket-order-tiles>button[aria-pressed=true]>.editorial-icon,.pocket-order-tiles>button[aria-pressed=true]>span:last-child) { color:#333639; }
+.journal-shell :is(.pocket-care-tiles button[aria-pressed=true],.pocket-order-tiles>button[aria-pressed=true]) { border-color:#c4c7cb; box-shadow:inset 2px 0 var(--site-accent); }
+.journal-shell :is(.wardrobe-category-switch a[aria-current],.compact-storage-sample .compact-storage-switch button[aria-pressed=true],.collection-buttons button[aria-pressed=true],.storage-photo-states button[aria-pressed=true]) { background:var(--site-graphite); border-color:var(--site-graphite); color:#fff; }
+.journal-shell .storage-editorial.storage-editorial .compact-storage-switch button[aria-pressed=true] { color:#fff; }
+.journal-shell .compact-related a>span>span { color:var(--site-graphite); }
+.journal-shell .customer-review-pocket-edge { background:var(--site-graphite); }
+.journal-shell .storage-switch button[aria-pressed=true] { color:#333639; }
+/* Previously hard-coded burgundy in the home, portfolio and promotions. */
+.journal-shell :is(.portfolio-pocket-face>.portfolio-pocket-title,.portfolio-pocket-invitation,.portfolio-back,.portfolio-file-link,.portfolio-full-review p,.promotion-demo-label,.promotion-card-action,.promotions-back) { color:#333639; }
+.journal-shell :is(.portfolio-pocket-face>svg,.portfolio-gallery-controls button,.portfolio-full-review>svg,.portfolio-review-file>svg,.promotion-card-top .editorial-icon,.promotion-conditions .editorial-icon,.home-catalog-direction>span>span,.home-material-categories a>span>span,.home-buyer-links>a>span:last-child,.portfolio-photo-arrow) { color:var(--site-graphite); }
+.journal-shell .portfolio-video-file>svg { color:#fff; }
+.journal-shell .portfolio-project:hover .portfolio-photo-arrow { background:var(--site-graphite); color:#fff; }
+.journal-shell .portfolio-pocket-face { background:linear-gradient(125deg,#fafafa,#f1f2f3); border-color:#d8dbde; }
+.journal-shell :is(.portfolio-thumbnails button[aria-pressed=true],.portfolio-review-file,.promotions-prototype-note) { border-top-color:var(--site-accent); }
+.journal-shell .portfolio-thumbnails button[aria-pressed=true] { border-color:var(--site-accent); }
+.journal-shell .promotions-prototype-note { border-left-color:var(--site-accent); }
+.journal-shell .promotion-demo-label { background:#f3f4f5; border-color:#d8dbde; }
+.journal-shell .promotion-card-action>span { border-color:#d8dbde; }
+.journal-shell .promotion-editorial-card:hover { background:#f6f7f7; border-color:#9ca0a6; }
+.journal-shell .customer-review-pocket-edge { border-color:#85898e; }
+.journal-shell .home-unified .home-invitation-actions .home-director-button,
+.journal-shell .home-unified .home-invitation-actions .home-director-button:hover { background:#fff; color:#333639; border-color:#85898e; }
+.journal-shell .home-unified .home-director-button>span:last-child { border-color:#d8dbde; }
+.journal-shell .local-request-dialog::backdrop,
+.journal-shell .approved-dialog::backdrop,
+.journal-shell dialog::backdrop { background:#292c30a8; }
+.journal-shell .journal-footer .footer-links a:hover { color:#fff; }
+.journal-shell :is(.contact-strip,.journal-footer,.journal-menu-dialog) :is(a,button).text-link:hover { color:#fff; }
+.journal-shell .customer-pocket-page :is(.pocket-order-tiles>button,.pocket-topic-content button,.pocket-topic-content summary,.pocket-faq-card summary):focus-visible { outline-color:var(--site-accent); }
+@media(hover:hover) {
+ .journal-shell .storage-editorial .compact-storage-switch button:hover { color:#333639; }
+ .journal-shell .storage-editorial .compact-storage-switch button[aria-pressed=true]:hover { color:#fff; }
+ .journal-shell .help-contact-links>a:hover { color:#333639; }
+}

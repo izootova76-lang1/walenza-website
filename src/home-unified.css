@@ -5,9 +5,9 @@
 .journal-shell .home-unified h2{font-family:Manrope,sans-serif;font-size:clamp(27px,2.5vw,38px);font-weight:600;line-height:1.2;letter-spacing:-.025em;margin:0}
 .home-unified-heading>p{font-size:16px;line-height:1.5;max-width:360px;color:#62666c;margin:0 auto 0 16px}
 .home-unified-heading>.text-link{flex-shrink:0;white-space:nowrap}
-.home-catalog-directions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:end}
+.home-catalog-directions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 .home-catalog-direction{display:block;color:inherit;text-decoration:none;min-width:0}
-.home-catalog-direction>img{display:block;width:100%;height:auto;border-radius:6px}
+.home-catalog-direction>img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;border-radius:6px}
 .home-catalog-direction>span{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px}
 .home-catalog-direction strong{font-size:23px;font-weight:600;line-height:1.4}
 .home-catalog-direction>span>span{display:grid;place-items:center;width:38px;height:38px;border:1px solid #d4d6d9;border-radius:50%;color:#75233a;flex-shrink:0}

@@ -1,0 +1,23 @@
+/* Final composition pass. Approved catalogue typography and content stay intact. */
+.journal-shell .quick-contact-trigger { background:rgba(85,88,94,.92); color:#fff; border:1px solid #a9afb6bf; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); box-shadow:0 2px 6px #2023261a; }
+.journal-shell .contact-editorial-actions .button.contact-director-action,
+.journal-shell .contact-editorial-page .button.contact-call-action { background:#fff; border:1px solid #aeb2b7; color:#333639; }
+.journal-shell .contact-editorial-page .button.contact-call-action:hover { background:#f4f5f5; color:#333639; border-color:#777c82; }
+.journal-shell .catalog-cta,.journal-shell .materials-editorial-page .materials-final-cta.catalog-cta { border:0; }
+/* NARA only: window and wall remain the clear area above the worktop. */
+.journal-shell .final-home-hero.hero-overlay-study .interior-hero-motto { top:26%; left:6%; right:auto; bottom:auto; padding:0 0 0 24px; font:600 clamp(34px,3.8vw,60px)/1.14 'Walenza Manrope',Manrope,Arial,sans-serif; color:#4b3529; letter-spacing:-.04em; max-width:76%; text-shadow:0 2px 6px #36221438; }
+.interior-hero-motto>span { display:block; }
+.journal-shell .final-home-hero.hero-overlay-study .interior-hero-motto::before { content:''; display:block; position:absolute; left:0; top:5px; bottom:4px; width:5px; height:auto; background:#ce2634; }
+.journal-shell .final-home-hero.hero-overlay-study .interior-hero-motto::after { content:none; }
+.journal-shell .final-home-hero .interior-hero-copy { box-sizing:border-box; height:134px; padding-block:16px; gap:7px 24px; align-content:center; }
+.journal-shell .final-home-hero.hero-overlay-study .interior-hero-copy h1 { font-size:clamp(24px,2.1vw,30px); }
+@media(min-width:768px) and (max-width:1100px) {
+ .journal-shell .final-home-hero .interior-hero-copy { height:180px; padding-block:14px; }
+}
+@media(max-width:767px) {
+ .journal-shell .final-home-hero.hero-overlay-study .interior-hero-motto { top:16%; left:6%; max-width:88%; padding-left:12px; font-size:clamp(21px,6.1vw,30px); line-height:1.14; }
+ .journal-shell .final-home-hero.hero-overlay-study .interior-hero-motto::before { top:3px; bottom:2px; width:4px; height:auto; }
+ .journal-shell .final-home-hero .interior-hero-copy { height:156px; padding:12px 18px; gap:7px; align-content:center; justify-content:center; }
+ .journal-shell .final-home-hero.hero-overlay-study .interior-hero-copy h1 { font-size:22px; }
+}
+@media(max-width:350px) { .journal-shell .final-home-hero .interior-hero-copy { height:174px; } }

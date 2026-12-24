@@ -1,0 +1,36 @@
+/* Kitchen UI only. Furniture media, sample filters and swatch fills stay unchanged. */
+.journal-shell .approved-kitchens { --catalog-wine:#333639; background:#fff; color:#333639; }
+.journal-shell .approved-kitchens :is(.approved-kitchen-tile>p,.approved-model-heading>p,.approved-model-category,.approved-facade h2,.approved-specifications dt,.approved-specifications dd,.approved-factory,.approved-factory strong,.approved-related a>span,.approved-related>h2,.approved-about-body p,.approved-about-body .approved-original-title,.approved-about-body .approved-original-maker) { color:#333639; }
+.journal-shell .approved-kitchens :is(.kitchen-editorial-heading h1,.approved-kitchen-tile h2,.approved-model-heading h1) { color:#ce2634; }
+.journal-shell .approved-kitchens :is(.approved-kitchen-tile>div,.approved-model-heading) { background:#fff; color:#333639; border-bottom:1px solid #ce2634; }
+.journal-shell .approved-kitchens .approved-kitchen-tile:hover>div { background:#f6f7f7; }
+.journal-shell .approved-kitchens :is(.approved-kitchen-tile>p,.approved-model-heading>p)::before { content:none; display:none; }
+/* A short grey stroke accompanies the red name; descriptions remain aligned and neutral. */
+.journal-shell .approved-kitchens :is(.approved-kitchen-tile h2,.approved-model-heading h1) { position:relative; padding-left:12px; }
+.journal-shell .approved-kitchens :is(.approved-kitchen-tile h2,.approved-model-heading h1)::before { content:''; position:absolute; left:0; top:50%; width:1px; background:#9ca0a5; transform:translateY(-50%); }
+.journal-shell .approved-kitchens .approved-kitchen-tile h2::before { height:24px; }
+.journal-shell .approved-kitchens .approved-model-heading h1::before { height:56px; }
+.journal-shell .approved-kitchens .approved-model-category { padding-left:12px; }
+.journal-shell .approved-kitchens .approved-kitchen-tile>p { display:block; padding:9px 13px 10px 25px; font:600 14px/1.4 'Walenza Manrope',Manrope,Arial,sans-serif; }
+.journal-shell .approved-kitchens .approved-model-heading>p { display:block; margin:8px 0 0 12px; font:600 16px/1.4 'Walenza Manrope',Manrope,Arial,sans-serif; }
+.journal-shell .approved-kitchens .approved-gallery-tabs { background:#fff; border-bottom:1px solid #dedee1; }
+.journal-shell .approved-kitchens .approved-gallery-tabs button { color:#333639; border:0; border-right:1px solid #e4e4e4; background:#fff; box-shadow:none; }
+.journal-shell .approved-kitchens .approved-gallery-tabs button[aria-pressed=true] { color:#333639; background:#fff; box-shadow:inset 0 -2px #ce2634; }
+.journal-shell .approved-kitchens .approved-gallery-arrows button { background:#ffffffed; color:#55585e; border-color:#dedee1; }
+.journal-shell .approved-kitchens :is(.approved-photo-enlarge,.approved-about-open,.approved-kitchen-footer summary,.approved-dialog button,.approved-dialog header h2) { color:#333639; }
+.journal-shell .approved-kitchens .approved-shades label { color:#333639; }
+.journal-shell .approved-kitchens .approved-shades label:has(input:checked) { border-color:#8b8e93; color:#333639; background:#fff; }
+.journal-shell .approved-kitchens .approved-color-note { background:#f4f5f5; color:#55585e; }
+.journal-shell .approved-kitchens .catalog-cta { background:#fff; color:#333639; border:1px solid #dedee1; }
+.journal-shell .approved-kitchens .catalog-cta :is(h2,p) { color:#333639; }
+.journal-shell .approved-kitchens .approved-shades label:has(input:focus-visible),
+.journal-shell .approved-kitchens .approved-kitchen-tile:focus-visible,
+.journal-shell .approved-kitchens .approved-photo-open:focus-visible { outline-color:#ce2634; }
+@media(max-width:650px) {
+ .journal-shell .approved-kitchens :is(.approved-kitchen-tile h2,.approved-model-heading h1) { padding-left:10px; }
+ .journal-shell .approved-kitchens .approved-kitchen-tile h2::before { height:20px; }
+ .journal-shell .approved-kitchens .approved-model-heading h1::before { height:40px; }
+ .journal-shell .approved-kitchens .approved-model-category { padding-left:10px; }
+ .journal-shell .approved-kitchens .approved-kitchen-tile>p { padding:8px 8px 10px 18px; font-size:13px; }
+ .journal-shell .approved-kitchens .approved-model-heading>p { margin-left:10px; font-size:15px; }
+}

@@ -1,19 +1,20 @@
 import { assetUrl } from '../assetUrl';
+import { approvedKitchens } from './approvedKitchens';
 export type Layout = 'straight' | 'corner' | 'u';
 export type Manufacturer = { id: string; name: string };
 export type CatalogGroup = { id: string; title: string };
-// Каталожная принадлежность не является утверждением о фабрике-изготовителе.
-export const manufacturers: Manufacturer[] = [];
+// Manufacturer is explicitly supplied for all seven models in the December package.
+export const manufacturers: Manufacturer[] = [{ id: 'walenza-mebel', name: 'Walenza mebel, Ульяновск' }];
 export const catalogGroups: CatalogGroup[] = [{ id: 'walenza', title: 'WALENZA' }];
 export const primaryCatalogGroupId = 'walenza';
-export type Model = { id: string; catalogGroupId: string; manufacturerId: string | null; title: string; workingTitle?: boolean; sourceLabel?: string; imageCaption?: string; layout: Layout; island: boolean | null; collections: string[]; subtitle: string; image: string; demo: boolean; facades: string; colors: string; hardware: string; customization: string; additionalImages?: { image: string; alt: string }[] };
+export type Model = { id: string; catalogGroupId: string; manufacturerId: string | null; title: string; workingTitle?: boolean; sourceLabel?: string; imageCaption?: string; layout: Layout | null; island: boolean | null; collections: string[]; subtitle: string; image: string; demo: boolean; facades: string; colors: string; hardware: string; customization: string; additionalImages?: { image: string; alt: string }[] };
 export type Project = { id: string; title: string; description: string; image: string; demo: boolean; furnitureType?: string; additionalImages?: { image: string; alt: string }[]; features?: string[]; reviewId?: string; videoReview?: { src: string; poster: string; title: string } };
 export type Promotion = { id: string; title: string; description: string; demo: boolean };
 export type ContactIntent = { kind: 'request' | 'visit' | 'director' | 'max' | 'telegram' | 'ai'; context?: string };
 export type OpenContact = (intent?: ContactIntent) => void;
 export const navigation = [
  { path: '/', label: 'Главная' }, { path: '/kitchens', label: 'Кухни' }, { path: '/furniture', label: 'Шкафы и мебель' },
- { path: '/projects', label: 'Портфолио' }, { path: '/materials', label: 'Материалы' }, { path: '/customers', label: 'Покупателям' },
+ { path: '/projects', label: 'Наши работы' }, { path: '/materials', label: 'Материалы' }, { path: '/customers', label: 'Покупателям' },
  { path: '/promotions', label: 'Акции' }, { path: '/about', label: 'О салоне' }, { path: '/contacts', label: 'Контакты' },
 ];
 export const primaryNavigation = navigation.filter(item => !['/', '/promotions', '/about'].includes(item.path));
@@ -53,17 +54,26 @@ const sourceModels: Model[] = [
 ];
 // Approved list supplied by the client, 26 October. Missing models are not fabricated.
 export const approvedTopModelNames = ['Риф', 'Дюна', 'Бруклин', 'Градини', 'Флирт', 'Амаретто'];
-export const models: Model[] = sourceModels.map(item => ({ ...item, collections: [...item.collections.filter(id => id !== 'top'), ...(approvedTopModelNames.includes(item.title) ? ['top'] : [])] }));
+// Current seven-model catalog, supplied on 15 December. Layouts are not inferred
+// from an illustrative image. The earlier source records above are retained.
+export const models: Model[] = approvedKitchens.map(item => ({
+ id: item.id, catalogGroupId: primaryCatalogGroupId, manufacturerId: 'walenza-mebel',
+ title: item.title, subtitle: item.subtitle, image: assetUrl(item.photos[0].image),
+ layout: null, island: null, collections: [], demo: false,
+ facades: item.specifications.filter(spec => spec.label !== 'Фабрика').map(spec => `${spec.label}: ${spec.value}`).join('. '),
+ colors: item.notes.join(' '), hardware: '', customization: '',
+ additionalImages: item.photos.slice(1).map(photo => ({ image: assetUrl(photo.image), alt: photo.alt })),
+}));
 export function selectCatalogModels(groupId: string, source: readonly Model[] = models): Model[] {
  return source.filter(item => item.catalogGroupId === groupId);
 }
 export const projects: Project[] = [
- { id: 'quiet-space', title: 'Мягкий свет', description: 'Кухня с продолжением в гостиную: спокойные серо-голубые фасады, тёплые акценты и подсвеченные витрины. Фотографии и видеоотзыв предоставлены заказчиком.', image: assetUrl('/images/projects/soft-light.jpg'), demo: false, furnitureType: 'Кухня и продолжение в гостиную',
+ { id: 'quiet-space', title: 'Мягкий свет', description: 'Кухня с продолжением в гостиную: спокойные серо-голубые фасады, тёплые акценты и подсвеченные витрины. ', image: assetUrl('/images/projects/soft-light.jpg'), demo: false, furnitureType: 'Кухня и продолжение в гостиную',
  additionalImages: [
   { image: assetUrl('/images/projects/soft-light-worktop.jpg'), alt: 'Кухня «Мягкий свет»: рабочая зона и подсвеченные витрины' },
   { image: assetUrl('/images/projects/soft-light-detail.jpg'), alt: 'Кухня «Мягкий свет»: мойка, рабочая поверхность и детали фасадов' },
  ],
- features: ['Единая композиция связывает кухонную зону и продолжение в гостиную.', 'Рамочные фасады, ручки тёплого оттенка и витрины с подсветкой создают спокойный ритм интерьера.', 'Название «Мягкий свет» — рабочее, для прототипа. Размеры, материалы и комплектация обсуждаются индивидуально. Стоимость — индивидуальный расчёт.'],
+ features: ['Единая композиция связывает кухонную зону и продолжение в гостиную.', 'Рамочные фасады, ручки тёплого оттенка и витрины с подсветкой создают спокойный ритм интерьера.', 'Размеры, материалы и комплектация обсуждаются индивидуально. Стоимость — индивидуальный расчёт.'],
  videoReview: { src: assetUrl('/videos/soft-light-review.mp4'), poster: assetUrl('/images/projects/review-poster.jpg'), title: 'Видеоотзыв клиента о кухне и продолжении в гостиную' } },
 ];
 export type Review = { id: string; title: string; text: string; demo: boolean; videoUrl?: string; videoPoster?: string; captionsUrl?: string };
@@ -73,8 +83,8 @@ export const reviews: Review[] = [
  { id: 'andrey', title: 'Андрей', text: 'С заказом всё отлично, спасибо большое. Пользуемся', demo: false },
 ];
 export const promotions: Promotion[] = [
- { id: 'season', title: 'Сезонное предложение', description: 'Демонстрация карточки акции. Состав предложения, даты и условия ещё не утверждены.', demo: true },
- { id: 'collection', title: 'Предложение для коллекции', description: 'Место для будущего предложения по моделям. Действующая скидка не заявлена.', demo: true },
+ { id: 'season', title: 'Сезонное предложение', description: 'Пример сезонного предложения. Наличие и условия уточняйте в салоне.', demo: true },
+ { id: 'collection', title: 'Предложение для коллекции', description: 'Пример предложения по моделям. Наличие и условия уточняйте в салоне.', demo: true },
 ];
 export const steps = [
  { title: 'Консультация', text: 'Обсуждаем пожелания, размеры, стиль и примерный бюджет. Знакомим с возможностями производства и материалами.' },
@@ -87,31 +97,34 @@ export const steps = [
 ];
 export const buyerTopics = [
  { id: 'order', title: 'Как заказать', summary: 'Семь этапов — от консультации до установки.', text: 'Обсудим идею, согласуем проект и материалы, затем пройдём путь изготовления и установки.' },
- { id: 'payment', title: 'Оплата', summary: 'Порядок расчётов фиксируется в договоре.', text: 'Размер предоплаты и сроки платежей согласовываются для конкретного заказа.' },
- { id: 'delivery', title: 'Сроки, доставка и монтаж', summary: 'Изготовление — от 21 рабочего дня, в зависимости от материала.', text: 'Точный срок изготовления фиксируется в договоре. Дату и время доставки согласовываем с клиентом индивидуально.' },
+ { id: 'payment', title: 'Оплата', summary: 'Предоплата — 50%. Порядок расчётов фиксируется в договоре.', text: 'Доплата — за пять дней до предполагаемой отгрузки с фабрики на склад салона.' },
+ { id: 'delivery', title: 'Сроки, доставка и монтаж', summary: 'Изготовление — 21–60 календарных дней.', text: 'Срок зависит от сложности изделия и материала фасада. Дату и время доставки согласовываем с клиентом индивидуально.' },
  { id: 'warranty-care', title: 'Гарантия', summary: 'Гарантия на мебель — 24 месяца.', text: 'Подробные условия для выбранной мебели фиксируются при оформлении заказа.' },
  { id: 'care', title: 'Уход', summary: 'Простые привычки для вашей мебели.', text: 'Рекомендации зависят от выбранных материалов.' },
 ];
 export const faq = [
- { id: 'timing', question: 'Сколько времени изготавливается мебель?', answer: 'От 21 рабочего дня. Срок зависит от материала и особенностей проекта; точный срок фиксируется в договоре.', demo: false },
+ { id: 'timing', question: 'Сколько времени изготавливается мебель?', answer: '21–60 календарных дней в зависимости от сложности изделия и материала фасада.', demo: false },
  { id: 'remote', question: 'Можно ли обсудить проект дистанционно?', answer: 'Да, предварительный проект можно обсудить дистанционно. Удобный формат и необходимые материалы согласуйте с командой салона.', demo: false },
  { id: 'dimensions', question: 'Можно ли изготовить мебель по нестандартным размерам?', answer: 'Салон работает с индивидуальными проектами. Размеры и техническую возможность исполнения конкретного изделия уточняем после обсуждения и замера.', demo: false },
- { id: 'estimate', question: 'Как рассчитывается стоимость?', answer: 'Индивидуально, с учётом размеров, материалов и комплектации. Доставка, подъём и монтаж согласовываются отдельно; окончательная стоимость фиксируется при оформлении заказа.', demo: false },
+ { id: 'estimate', question: 'Как рассчитывается стоимость?', answer: 'Расчёт выполняет сотрудник салона, а не бот. Стоимость определяется индивидуально, с учётом размеров, материалов и комплектации. Доставка, подъём и сборка согласовываются отдельно.', demo: false },
+ { id: 'equipment', question: 'Можно ли укомплектовать кухню столешницей и техникой?', answer: 'Салон комплектует кухни столешницами из HPL, искусственного камня и кварцевого агломерата, встраиваемой техникой и сантехникой.', demo: false },
+ { id: 'payment', question: 'Какая предоплата и когда вносится доплата?', answer: 'Предоплата — 50%. Доплата — за пять дней до предполагаемой отгрузки с фабрики на склад салона.', demo: false },
+ { id: 'measure', question: 'Сколько стоит замер?', answer: 'Замер по Москве и Московской области — 2 000–5 000 ₽ в зависимости от адреса. Для других регионов условия обсуждаются индивидуально.', demo: false },
  { id: 'facades', question: 'Какие варианты фасадов существуют?', answer: 'В предоставленном списке есть МДФ в плёнке ПВХ, матовая и глянцевая эмаль, пластик, шпон и мультишпон. Конкретные серии, декоры и применение к выбранной модели обсуждаются отдельно.', demo: false },
  { id: 'hardware', question: 'Можно ли выбрать фурнитуру?', answer: 'В перечне салона представлены Blum и Boyard. Подходящие механизмы и комплектацию подбираем под конкретный проект.', demo: false },
- { id: 'installation', question: 'Как организованы доставка и монтаж?', answer: 'Дата и время доставки согласовываются индивидуально. В районе Косино, Выхино и Люберец доставка и занос стоят 6 000 ₽. Для других районов стоимость рассчитывается с учётом расстояния от склада в Раменском. Подъём и монтаж согласовываются с учётом условий заказа. После установки проводится приёмка выполненных работ.', demo: false },
+ { id: 'installation', question: 'Как организованы доставка и сборка?', answer: 'Стоимость доставки и подъёма рассчитывается по адресу, без фиксированной суммы на сайте. Сборка — 10%. Состав работ, дату и время согласовываем индивидуально. После установки проводится приёмка выполненных работ.', demo: false },
  { id: 'warranty', question: 'Какой гарантийный срок?', answer: 'Гарантия на мебель — 24 месяца. Подробные условия для конкретного изделия фиксируются при оформлении договора.', demo: false },
  { id: 'care', question: 'Как правильно ухаживать за фасадами и столешницами?', answer: 'Уход зависит от поверхности. Используйте мягкую ткань, своевременно удаляйте влагу и применяйте подходящие для выбранного материала средства с учётом рекомендаций изготовителя.', demo: false },
  { id: 'designer', question: 'Можно ли заказать мебель по проекту дизайнера?', answer: 'Передайте проект команде салона: обсудим задачу, материалы и возможность изготовления. Технические решения и условия требуют индивидуального согласования.', demo: false },
 ];
 export const contacts = {
- phone: '+7 (985) 205-02-12', phoneHref: 'tel:+79852050212', extraPhone: '+7 (926) 336-44-06', extraPhoneHref: 'tel:+79263364406',
+ phone: '+7 (985) 250-02-12', phoneHref: 'tel:+79852500212', extraPhone: '+7 (926) 336-44-06', extraPhoneHref: 'tel:+79263364406',
  address: 'Москва, Новоухтомское шоссе, д. 2А, ТЦ «Город Косино», 3-й этаж', hours: '10:00–22:00', region: 'Москва и Московская область', director: 'Анна Ярошинская', salonName: 'Walenza мебель', landmarks: 'Ориентиры: «Интерьер Холл» и «Мебель Рум»', emails: ['adorisanna@mail.ru', 'mxralex24@mail.ru'],
  vkUrl: 'https://vk.com/walenzamebel', mapUrl: 'https://yandex.ru/maps/org/walenza/95327657475/', mapRouteUrl: 'https://yandex.ru/maps/?rtext=~55.713090%2C37.845917&rtt=auto&ruri=~ymapsbm1%3A%2F%2Forg%3Foid%3D95327657475', mapWidgetUrl: 'https://yandex.ru/map-widget/v1/?mode=search&oid=95327657475&ol=biz&lang=ru_RU&z=16',
  maxUrl: null, telegramUrl: null, directorUrl: null, aiUrl: null,
 };
 export const furnitureDirections = [
- { id: 'bedrooms', title: 'Спальни', text: 'Пример направления: хранение и мебель для спальни. Состав предложений предстоит согласовать.' },
+ { id: 'bedrooms', title: 'Спальни', text: 'Хранение и мебель для спальни. Комплектацию обсуждают индивидуально.' },
  { id: 'living', title: 'Гостиные', text: 'Пример направления: композиции для гостиной. Изображения и комплектации ожидают подтверждения.' },
  { id: 'children', title: 'Детские', text: 'Пример направления: мебель для детского пространства. Ассортимент и требования требуют согласования.' },
  { id: 'hallways', title: 'Прихожие', text: 'Пример направления: хранение во входной зоне. Подробности появятся после наполнения.' },

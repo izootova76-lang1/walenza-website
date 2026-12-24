@@ -17,5 +17,11 @@ import './about-compact.css';
 import './wardrobe-categories.css';
 import './review-system.css';
 import './presentation-update.css';
+import './delivery-review.css';
+import './approved-kitchen-palette.css';
+import './site-palette.css';
+import './final-polish.css';
+import './site-finish.css';
+import './storage-silver.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><HashRouter><App /></HashRouter></React.StrictMode>);

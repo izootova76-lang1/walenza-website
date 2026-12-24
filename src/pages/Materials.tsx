@@ -20,12 +20,12 @@ const visualCopy: Record<string,string> = {
 function MaterialsSuppliers({category,decorated=false}:{category:MaterialCategory;decorated?:boolean}){
  return <details className="materials-editorial-suppliers">
   <summary>{decorated&&<LineIcon name="samples"/>}<span className="materials-disclosure-label">Материалы и производители</span><span className="materials-disclosure-mark" aria-hidden="true">+</span></summary>
-  <div className="materials-disclosure-body"><p className="materials-supplier-note">Перечень предоставлен заказчиком; образцы не привязаны к конкретным брендам.</p><div className="materials-supplier-grid">{category.entries.map(entry=><article key={entry.title}><h3>{entry.title}</h3>{entry.detail&&<p>{entry.detail}</p>}{entry.brands&&<ul aria-label={`Производители: ${entry.title}`}>{entry.brands.map(brand=><li key={brand}>{brand}</li>)}</ul>}</article>)}</div></div>
+  <div className="materials-disclosure-body"><p className="materials-supplier-note">Образцы иллюстрируют типы материалов и не привязаны к конкретным брендам.</p><div className="materials-supplier-grid">{category.entries.map(entry=><article key={entry.title}><h3>{entry.title}</h3>{entry.detail&&<p>{entry.detail}</p>}{entry.brands&&<ul aria-label={`Производители: ${entry.title}`}>{entry.brands.map(brand=><li key={brand}>{brand}</li>)}</ul>}</article>)}</div></div>
  </details>;
 }
 
 function MaterialsTechnology({decorated=false}:{decorated?:boolean}){
- return <details className="materials-editorial-technology"><summary>{decorated&&<LineIcon name="tools"/>}<span className="materials-disclosure-label">Технологии и особенности производства</span><span className="materials-disclosure-mark" aria-hidden="true">+</span></summary><div className="materials-disclosure-body"><h3>PUR-клей</h3><p>По информации заказчика, при работе с ПВХ-плёнкой и кромкой используется PUR-клей. Применение технологии к конкретному изделию уточняется при согласовании проекта.</p></div></details>;
+ return <details className="materials-editorial-technology"><summary>{decorated&&<LineIcon name="tools"/>}<span className="materials-disclosure-label">Технологии и особенности производства</span><span className="materials-disclosure-mark" aria-hidden="true">+</span></summary><div className="materials-disclosure-body"><h3>PUR-клей</h3><p>При работе с ПВХ-плёнкой и кромкой используется PUR-клей. Применение технологии к конкретному изделию уточняется при согласовании проекта.</p></div></details>;
 }
 
 function MaterialsCTA({onContact,compact=false}:{onContact:OpenContact;compact?:boolean}){
@@ -62,7 +62,7 @@ export default function Materials({ onContact }: { onContact: OpenContact }) {
     className="materials-choice" type="button"
     key={item.id} aria-expanded={selected?.id === item.id} aria-controls={selected ? 'material-content' : undefined}
     onClick={() => choose(item.id)}>
-    <div className="materials-editorial-image"><img src={item.image} alt={`Демонстрационная фотография: ${item.title}`} /><span className="materials-demo-label">Демонстрационный образец</span></div>
+    <div className="materials-editorial-image"><img src={item.image} alt={`Пример фактуры: ${item.title}`} /><span className="materials-demo-label">Пример фактуры</span></div>
     <div className="materials-choice-caption"><h2>{item.title}</h2><Arrow /></div>
     <p>{item.description}</p><span className="materials-choice-hint">Подробнее</span>
    </button>)}
@@ -70,7 +70,7 @@ export default function Materials({ onContact }: { onContact: OpenContact }) {
 
   {selected && <section id="material-content" key={selected.id} ref={panel} tabIndex={-1} className="materials-editorial-detail" aria-labelledby="material-category-title" onKeyDown={event=>{if(event.key==='Escape'){event.preventDefault();close();}}}>
    {singleVisual?<div className="materials-single-layout materials-detail-visual">
-    <div className="materials-editorial-image"><img src={singleVisual.image} alt={singleVisual.alt} loading="lazy" width="960" height="720"/>{singleVisual.demo&&<span className="materials-demo-label">Демонстрационный образец</span>}</div>
+    <div className="materials-editorial-image"><img src={singleVisual.image} alt={singleVisual.alt} loading="lazy" width="960" height="720"/>{singleVisual.demo&&<span className="materials-demo-label">Пример фактуры</span>}</div>
     <div className="materials-single-copy">
      <div className="materials-single-intro"><div className="materials-detail-heading"><h2 id="material-category-title">{selected.title}</h2><button type="button" className="materials-close" onClick={close}>Закрыть <span aria-hidden="true">×</span></button></div><p>{visualCopy[singleVisual.id]||singleVisual.description}</p></div>
      <div className="materials-single-disclosures"><MaterialsSuppliers category={selected} decorated/><MaterialsTechnology decorated/></div>
@@ -82,7 +82,7 @@ export default function Materials({ onContact }: { onContact: OpenContact }) {
     </div>
     <div className={`materials-detail-visuals${selected.visuals.length === 1 ? ' is-single' : ''}`}>
      {selected.visuals.map(visual => <article className="materials-detail-visual" key={visual.id}>
-      <div className="materials-editorial-image"><img src={visual.image} alt={visual.alt} loading="lazy" width="960" height="720" />{visual.demo && <span className="materials-demo-label">Демонстрационный образец</span>}</div>
+      <div className="materials-editorial-image"><img src={visual.image} alt={visual.alt} loading="lazy" width="960" height="720" />{visual.demo && <span className="materials-demo-label">Пример фактуры</span>}</div>
       <div className="materials-visual-caption"><h3>{visual.title}</h3><p>{visualCopy[visual.id] || visual.description}</p></div>
      </article>)}
     </div>

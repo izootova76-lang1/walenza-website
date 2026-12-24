@@ -27,8 +27,8 @@ export default function Home({ onContact }: { onContact: OpenContact }) {
    <section className="home-unified-section" aria-label="Проекты и отзывы"><ProjectsPresentation preview/></section>
    <section className="home-unified-section" aria-labelledby="home-materials-title">
     <header className="home-unified-heading"><h2 id="home-materials-title">Материалы и детали</h2><p>Красота мебели начинается с фактур, поверхностей и продуманных деталей</p><Link className="text-link" to="/materials">Все материалы <Arrow/></Link></header>
-    <div className="home-material-categories">{materialCategories.map(item=><Link key={item.id} to={`/materials?category=${item.id}`}><img src={item.image} alt={`Демонстрационный образец: ${item.title}`} loading="lazy"/><span><strong>{item.title}</strong><Arrow/></span></Link>)}</div>
-    <p className="home-material-note">Изображения образцов — демонстрационные. Окончательный ассортимент предстоит согласовать.</p>
+    <div className="home-material-categories">{materialCategories.map(item=><Link key={item.id} to={`/materials?category=${item.id}`}><img src={item.image} alt={`Пример фактуры: ${item.title}`} loading="lazy"/><span><strong>{item.title}</strong><Arrow/></span></Link>)}</div>
+    <p className="home-material-note">Примеры фактур и отделок. Доступные материалы и оттенки подбирают в салоне.</p>
    </section>
    <section className="home-unified-section home-salon-preview" aria-labelledby="home-salon-title">
     <div className="home-salon-copy"><h2 id="home-salon-title">Знакомьтесь, Анна и Татьяна</h2><p>{teamText[0]}</p><Link className="text-link" to="/about">О салоне и команде <Arrow/></Link></div>

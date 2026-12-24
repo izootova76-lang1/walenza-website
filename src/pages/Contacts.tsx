@@ -31,7 +31,7 @@ export default function ContactsPage({ onContact }: { onContact: OpenContact }) 
   <header className="contact-editorial-heading"><h1>Как нас найти</h1><p>Приходите в салон или свяжитесь с нами</p></header>
   <div className="contact-editorial-layout">
    <div className="contact-editorial-data">
-    <div className="contact-editorial-detail"><ContactIcon name="location" /><div><h2>Адрес салона</h2><p className="contact-editorial-address">{contacts.address}</p><p className="contact-editorial-landmarks">{contacts.landmarks}</p></div></div>
+    <div className="contact-editorial-detail"><ContactIcon name="location" /><div><h2>Ориентиры</h2><p className="contact-editorial-landmarks">{contacts.landmarks}</p></div></div>
     <div className="contact-editorial-detail"><ContactIcon name="clock" /><div><h2>Часы работы</h2><p>{contacts.hours}</p></div></div>
     <div className="contact-editorial-detail"><ContactIcon name="phone" /><div className="contact-channel-content"><h2>Телефоны</h2><div className="contact-channel-row"><div className="contact-channel-values"><a href={contacts.phoneHref}>{contacts.phone}</a><a href={contacts.extraPhoneHref}>{contacts.extraPhone}</a></div><a className="button contact-call-action" href={contacts.phoneHref}>Позвонить в салон <Arrow /></a></div></div></div>
     <div className="contact-editorial-detail"><ContactIcon name="mail" /><div className="contact-channel-content"><h2>Электронная почта</h2><div className="contact-channel-row"><div className="contact-channel-values">{contacts.emails.map(email=><a key={email} href={`mailto:${email}`}>{email}</a>)}</div><a className="contact-action-link contact-mail-action" href={`mailto:${contacts.emails[0]}`}>Написать на почту <Arrow /></a></div></div></div>
@@ -39,6 +39,8 @@ export default function ContactsPage({ onContact }: { onContact: OpenContact }) 
     <a className="text-link contact-editorial-vk" href={contacts.vkUrl} target="_blank" rel="noopener noreferrer">ВКонтакте <Arrow /></a>
    </div>
    <div className="contact-editorial-location">
+    <div className="contact-map-heading"><p className="contact-map-address">{contacts.address}</p>
+    <p className="contact-map-landmark">Ориентир: Гипермаркет Мебельрум</p></div>
     <div className="contact-editorial-map"><iframe src={contacts.mapWidgetUrl} title="Салон WALENZA на Яндекс Картах" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /><div><a href={contacts.mapRouteUrl} target="_blank" rel="noopener noreferrer">Построить маршрут <Arrow /></a><a href={contacts.mapUrl} target="_blank" rel="noopener noreferrer">Открыть Яндекс Карты <Arrow /></a></div></div>
     <RoutePhotos />
    </div>

@@ -32,6 +32,7 @@ export default function AboutCompact({ onContact }: { onContact: OpenContact }) 
   <section className="salon-intro" aria-label="Московский салон и его команда">
    <div className="salon-intro-copy">
     <p className="salon-intro-lead">Московский салон WALENZA — кухни, шкафы и гардеробные на заказ. Здесь можно познакомиться с образцами, подобрать материалы и обсудить мебель для своего пространства.</p>
+    <p className="salon-dealer">Официальный авторизованный дилер ульяновской фабрики Walenza.</p>
     <p>Анна Ярошинская и Татьяна Комарова помогают пройти путь от первой идеи до установки готовой мебели — с проектированием и сопровождением заказа.</p>
     <dl className="salon-interaction"><div><dt>Обсуждение дистанционно</dt><dd>Предварительный проект можно обсудить без поездки в салон.</dd></div><div><dt>Выездное проектирование</dt><dd>По запросу. Формат и условия выезда согласовываются отдельно.</dd></div></dl>
     <Link className="text-link salon-order-link" to="/customers#order">Как мы работаем <Arrow /></Link>
@@ -41,8 +42,7 @@ export default function AboutCompact({ onContact }: { onContact: OpenContact }) 
   <section className="salon-production" aria-labelledby="salon-factory-title">
    <div className="salon-production-heading"><h2 id="salon-factory-title">Фабрика WALENZA</h2><p>Фабрика расположена в Ульяновске и производит кухни и мебель по индивидуальным проектам.</p></div>
    <FactoryGallery />
-   <p className="salon-factory-source">Фотографии производства предоставлены заказчиком.</p>
   </section>
-  <aside className="catalog-cta salon-invitation"><div><h2>Есть идея для вашего интерьера?</h2><p>Расскажите нам о ней — вместе обсудим возможное решение</p></div><button type="button" className="button" onClick={() => onContact({ kind: 'request', context: 'Знакомство с салоном WALENZA' })}>Обсудить проект <Arrow /></button></aside>
+  <aside className="catalog-cta salon-invitation salon-partners" aria-labelledby="salon-partners-title"><div><h2 id="salon-partners-title">Дизайнерам и партнёрам</h2><p>Приглашаем к сотрудничеству дизайнеров интерьера, архитекторов, риелторов и застройщиков. Изготавливаем мебель по вашему проекту или разрабатываем концепцию под помещение.</p><p>У нашей команды почти 20 лет опыта работы в мебельной сфере и сотрудничества с дизайнерами. Подбираем материалы, внимательно прорабатываем детали. Условия сотрудничества обсуждаем индивидуально.</p></div><button type="button" className="button" onClick={() => onContact({ kind: 'request', context: 'Дизайнерам и партнёрам' })}>Обсудить проект <Arrow /></button></aside>
  </div>;
 }

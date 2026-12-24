@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { assetUrl } from '../assetUrl';
 import { interiorSlides as slides } from '../data/interiorCarousel';
 import type { CSSProperties } from 'react';
@@ -13,6 +14,8 @@ const MOBILE_FRAME_RATIO = Math.min(...slides.map(slide => slide.width / slide.h
 
 export default function HomeShowcase({ onContact }: { onContact: OpenContact }) {
  const [active, setActive] = useState(0);
+ // The slogan belongs only on the opening NARA photograph.
+ const overlay = slides[active].id === '04';
  const [previous, setPrevious] = useState<number | null>(null);
  const [paused, setPaused] = useState(false);
  const [hovered, setHovered] = useState(false);
@@ -103,7 +106,7 @@ export default function HomeShowcase({ onContact }: { onContact: OpenContact }) 
   return () => clearTimeout(timer);
  }, [active, autoRunning, select]);
 
- return <section ref={section} className="interior-hero" style={{'--interior-frame-ratio': MOBILE_FRAME_RATIO} as CSSProperties} aria-label="Интерьерные фотографии WALENZA" aria-roledescription="карусель"
+ return <section ref={section} className="interior-hero final-home-hero hero-overlay-study" data-current-interior={slides[active].id} style={{'--interior-frame-ratio': MOBILE_FRAME_RATIO} as CSSProperties} aria-label="Интерьерные идеи" aria-roledescription="карусель"
   onMouseEnter={event => { if (event.buttons === 0 && matchMedia('(hover: hover)').matches) setHovered(true); }} onMouseLeave={() => setHovered(false)}
   onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}
   onKeyDown={event => {
@@ -120,17 +123,19 @@ export default function HomeShowcase({ onContact }: { onContact: OpenContact }) 
    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) move(dx < 0 ? 1 : -1);
   }}>
   <div className="interior-hero-images" id={slidesId} tabIndex={0} role="group" aria-label="Фотографии интерьеров. Стрелки влево и вправо переключают кадры.">
-   {slides.map((slide, index) => <picture key={slide.id} className={`interior-hero-slide${active === index ? ' is-active' : ''}${previous === index ? ' is-previous' : ''}`} data-slide={index + 1} data-fit={'fit' in slide ? slide.fit : 'cover'} aria-hidden={active !== index}>
-    <source media="(max-width: 767px)" srcSet={assetUrl(`/images/interior-carousel/${slide.id}-mobile.webp`)} />
-    <img ref={element => { images.current[index] = element; }} src={assetUrl(`/images/interior-carousel/${slide.id}-large.webp`)} width={slide.width} height={slide.height} alt={slide.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'low'} decoding="async" />
+   {slides.map((slide, index) => <picture key={slide.id} className={`interior-hero-slide${active === index ? ' is-active' : ''}${previous === index ? ' is-previous' : ''}`} data-slide={index + 1} data-image={slide.id} data-fit="contain" aria-hidden={active !== index}>
+    <source media="(max-width: 767px)" srcSet={assetUrl(`/images/interior-carousel-dec/${slide.id}-mobile.webp`)} />
+    <img ref={element => { images.current[index] = element; }} src={assetUrl(`/images/interior-carousel-dec/${slide.id}-large.webp`)} width={slide.width} height={slide.height} alt={slide.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'low'} decoding="async" />
    </picture>)}
+   {overlay && <p className="interior-hero-motto"><span>Дом начинается</span>{' '}<span>с ваших идей</span></p>}
   </div>
   <div className="interior-hero-shade" aria-hidden="true" />
   <div className="interior-hero-copy">
-   <h1>Дом начинается<br />с ваших идей.</h1>
-   <p>Кухни и шкафы на заказ</p>
-   <button type="button" className="button interior-hero-cta" onClick={() => { setPaused(true); onContact({ kind: 'request', context: 'Индивидуальный проект' }); }}>Обсудить проект <Arrow /></button>
+   <h1>Кухни и шкафы на заказ в Москве</h1>
+   <div className="interior-hero-actions"><Link className="button interior-hero-cta" to="/kitchens">Смотреть кухни <Arrow /></Link>
+   <button type="button" className="button interior-hero-cta interior-hero-request" onClick={() => { setPaused(true); onContact({ kind: 'request', context: 'Индивидуальный проект' }); }}>Оставить заявку <Arrow /></button></div>
   </div>
+  <p className="interior-review-caption">{slides[active].title} · Интерьерная идея</p>
   <div className="interior-hero-controls">
    <div className="interior-hero-arrows"><button type="button" aria-label="Предыдущий интерьер" aria-controls={slidesId} onClick={() => move(-1)}>←</button><button type="button" aria-label="Следующий интерьер" aria-controls={slidesId} onClick={() => move(1)}>→</button></div>
    <div className="interior-hero-dots" role="group" aria-label="Выбрать интерьер">{slides.map((slide, index) => <button type="button" key={slide.id} aria-label={`Показать интерьер ${index + 1}`} aria-pressed={index === active} aria-controls={slidesId} onClick={() => manual(index)}><span /></button>)}</div>

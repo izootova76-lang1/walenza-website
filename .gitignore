@@ -4,3 +4,15 @@ dist/
 .vite/
 qa-output/
 review/
+
+# Private/local parts must never enter the public storefront repository.
+admin/
+.env
+.env.*
+*.sql
+*.dump
+*.backup
+*.bak
+*.pem
+*.key
+backups/

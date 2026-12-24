@@ -1,0 +1,169 @@
+/* Final local review: targeted accents and shared photo viewer. */
+@font-face { font-family:WalenzaPrata; src:url('/fonts/Prata-Regular.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:swap; }
+.journal-shell .portfolio-pocket-face .portfolio-pocket-invitation { display:inline-flex; align-items:center; gap:14px; padding:11px 16px; width:fit-content; min-height:46px; color:#fff; background:#ce2634; border-radius:28px; font-weight:650; }
+.portfolio-pocket-invitation>span:last-child { padding-left:12px; border-left:1px solid #ffffffa6; }
+/* No contrast patches: white text on graphite, with a scarlet rule. */
+.journal-shell .journal-footer .footer-contacts a[href^="tel:"],
+.journal-shell .journal-menu-dialog .pilot-menu-contacts a[href^="tel:"],
+.journal-shell .journal-menu-dialog .pilot-menu-heading h2 { color:#fff; background:transparent; width:fit-content; padding:0 0 4px; border-radius:0; border-bottom:0; }
+.journal-shell .journal-menu-dialog .journal-menu-actions .button { background:#ce2634; color:#fff; border-color:#ce2634; }
+.journal-shell .quick-contact-trigger { color:#fff; background:#ce2634; border-color:#ce2634; }
+.journal-shell .journal-footer .footer-contacts a[href^="tel:"] { display:table; margin-bottom:6px; }
+.journal-shell :is(.storage-visual-caption h3,.storage-direction-caption h2,.storage-model-dialog>header h2) { border-left:4px solid #ce2634; padding-left:12px; color:#333639; }
+.journal-shell :is(.materials-choice-caption h2,.materials-detail-heading h2,.materials-visual-caption h3) { border-left:4px solid #ce2634; padding-left:12px; color:#333639; }
+.journal-shell .materials-editorial-page .materials-final-cta.catalog-cta { background:#55585e; color:#fff; }
+.journal-shell .materials-editorial-page .materials-final-cta.catalog-cta :is(h2,p) { color:#fff; }
+/* Selected cross-section invitations, not every small text link. */
+.journal-shell :is(.materials-kitchens-link,.storage-catalog-foot>.text-link,.home-unified-heading>.text-link,.home-salon-copy>.text-link,.home-invitation-actions>.text-link,.home-invitation>div>.text-link,.salon-order-link) { display:inline-flex; align-items:center; justify-content:space-between; gap:16px; width:fit-content; max-width:100%; min-height:50px; padding:10px 16px; border:1px solid #c8cbce; border-radius:26px; background:#f4f5f5; color:#333639; font-size:16px; font-weight:600; line-height:1.35; text-decoration:none; }
+.journal-shell :is(.materials-kitchens-link,.storage-catalog-foot>.text-link,.home-unified-heading>.text-link,.home-salon-copy>.text-link,.home-invitation-actions>.text-link,.home-invitation>div>.text-link,.salon-order-link)>span:last-child { padding-left:12px; border-left:1px solid #aeb2b7; color:#333639; min-height:24px; display:flex; align-items:center; }
+.journal-shell :is(.materials-kitchens-link,.storage-catalog-foot>.text-link,.home-unified-heading>.text-link,.home-salon-copy>.text-link,.home-invitation>div>.text-link,.salon-order-link):hover { color:#333639; border-color:#777c82; background:#e9ebed; }
+.journal-shell :is(.materials-kitchens-link,.storage-catalog-foot>.text-link,.home-unified-heading>.text-link,.home-salon-copy>.text-link,.home-invitation>div>.text-link,.salon-order-link):focus-visible { outline:2px solid #55585e; outline-offset:3px; }
+.journal-shell .approved-kitchens .approved-kitchen-tile>.kitchen-tile-photo { position:relative; display:block; padding:0; border:0; background:#fff; aspect-ratio:3/2; }
+.kitchen-tile-photo>img { width:100%; height:100%; object-fit:contain; display:block; }
+.approved-kitchen-tile h2 a { color:inherit; text-decoration:none; }
+.journal-shell .approved-related .approved-kitchen-tile a { display:inline; border:0; border-radius:0; background:none; }
+.approved-related .approved-kitchen-tile h2 { margin:0; }
+.journal-shell .photo-open-surface { position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:0; background:transparent; color:#333639; cursor:zoom-in; display:flex; align-items:flex-end; justify-content:flex-end; padding:12px; }
+.photo-open-surface svg { width:36px; height:36px; padding:7px; background:#fffffff0; border-radius:50%; }
+.photo-open-surface:focus-visible { outline:2px solid #ce2634; outline-offset:-3px; }
+.project-photo-open { position:relative; }
+.project-photo-open>img { display:block; width:100%; }
+.journal-shell dialog.photo-fullscreen { width:calc(100vw - 16px); max-width:none; height:calc(100dvh - 16px); max-height:none; margin:auto; padding:0; border:1px solid #d7d7da; border-radius:4px; background:#fff; color:#333639; overflow:hidden; }
+.journal-shell dialog.photo-fullscreen[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+.journal-shell .photo-fullscreen>header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 12px; margin:0; min-height:60px; }
+.journal-shell .photo-fullscreen>header h2 { font-size:clamp(16px,2vw,22px); line-height:1.3; margin:0; }
+.journal-shell .approved-kitchens .photo-fullscreen>header h2 { color:#333639; padding-left:0; }
+.journal-shell .approved-kitchens .photo-fullscreen>header h2::before { content:none; }
+.journal-shell .photo-fullscreen>header button { flex-shrink:0; min-width:44px; min-height:44px; font-size:26px; background:#fff; color:#333639; border:1px solid #ddd; }
+.journal-shell .photo-fullscreen :is(.full-photo-stage,.approved-zoom-body) { min-height:0; height:100%; max-height:none; padding:0; display:flex; align-items:center; justify-content:center; overflow:hidden; touch-action:pan-y; }
+.journal-shell .photo-fullscreen :is(.full-photo-stage,.approved-zoom-body)>img { display:block; width:auto; height:auto; max-height:100%; max-width:100%; margin:0; object-fit:contain; }
+.journal-shell .photo-fullscreen :is(.compact-photo-controls,footer) { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 12px; min-height:56px; margin:0; border-top:1px solid #ddd; }
+.photo-fullscreen .compact-photo-controls>span,.photo-fullscreen footer p { font-size:13px; line-height:1.3; margin:0; }
+@media(max-width:650px) {
+ .journal-shell dialog.photo-fullscreen { width:100vw; height:100dvh; border:0; border-radius:0; }
+ .approved-related>div { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+}
+/* B is the default: the photograph stays free, the motto lives in the existing copy row. */
+.journal-shell .hero-editorial-study .interior-hero-copy { background:#fff; grid-template-columns:minmax(0,1fr) auto; gap:8px 28px; padding-block:22px; }
+.journal-shell .hero-editorial-study .hero-editorial-motto { grid-column:1; margin:0; max-width:none; font:400 clamp(30px,2.7vw,40px)/1.2 WalenzaPrata,Georgia,serif; color:#333639; letter-spacing:-.02em; }
+.journal-shell .hero-editorial-study .interior-hero-copy h1 { grid-column:1; font:550 16px/1.45 'Walenza Manrope',Manrope,Arial,sans-serif; letter-spacing:0; color:#55585e; }
+.journal-shell .hero-editorial-study .interior-hero-actions { grid-column:2; grid-row:1/3; }
+/* A is a comparison only: no badge, outline or text shadow. */
+.journal-shell .hero-overlay-study .interior-hero-motto { top:5%; left:5%; padding:0; color:#fff; background:none; text-shadow:none; -webkit-text-stroke:0; }
+@media(max-width:1100px) {
+ .journal-shell .hero-editorial-study .interior-hero-copy { grid-template-columns:1fr; }
+ .journal-shell .hero-editorial-study .interior-hero-actions { grid-column:1; grid-row:auto; }
+}
+@media(max-width:767px) {
+ .journal-shell .hero-editorial-study .interior-hero-copy { padding:16px 18px; gap:10px; }
+ .journal-shell .hero-editorial-study .hero-editorial-motto { font-size:clamp(25px,6.6vw,32px); flex-basis:100%; line-height:1.22; }
+ .journal-shell .hero-editorial-study .interior-hero-copy h1 { font-size:15px; line-height:1.4; }
+ .journal-shell .hero-overlay-study .interior-hero-motto { font-size:clamp(22px,5.9vw,29px); }
+}
+/* No secondary bars in closed galleries; keep the agreed tabs and one photo opener. */
+.journal-shell .photo-open-surface { inset:0; height:100%; }
+.journal-shell .photo-open-surface svg { display:block; position:absolute; right:10px; bottom:10px; width:19px; height:19px; padding:0; border-radius:0; background:none; opacity:0; }
+.portfolio-main-photo:hover .photo-open-surface svg,.project-photo-open:hover .photo-open-surface svg,.journal-shell .photo-open-surface:focus-visible svg { opacity:1; }
+.journal-shell .approved-gallery-stage .approved-photo-enlarge,.journal-shell .storage-visual-photo .storage-photo-enlarge { position:absolute; inset:auto 8px 8px auto; width:44px; height:44px; padding:0; border:0; border-radius:0; background:transparent; color:#55585e; font-size:24px; opacity:0; }
+.journal-shell .approved-gallery-stage:hover .approved-photo-enlarge,.journal-shell .approved-gallery-stage:focus-within .approved-photo-enlarge,
+.journal-shell .storage-visual-photo:hover .storage-photo-enlarge,.journal-shell .storage-visual-photo:focus-within .storage-photo-enlarge { opacity:1; }
+.storage-visual-photo:not(.is-expanded)>img { cursor:zoom-in; }
+@media(hover:none),(max-width:767px) {
+ .journal-shell .approved-gallery-stage .approved-photo-enlarge,.journal-shell .storage-visual-photo .storage-photo-enlarge,.journal-shell .photo-open-surface svg { opacity:.75; }
+}
+/* Restore the approved catalogue at rest: photo and caption, controls only on interaction. */
+.journal-shell .approved-kitchens .approved-kitchen-tile>.kitchen-tile-photo.kitchen-tile-restored { position:relative; aspect-ratio:3/2; padding:0; border:0; background:#fff; }
+.journal-shell .approved-related .kitchen-tile-photo-link,.kitchen-tile-photo-link { position:absolute; inset:0; display:block; width:100%; height:100%; border:0; border-radius:0; }
+.kitchen-tile-photo-link>img { display:block; width:100%; height:100%; aspect-ratio:auto; object-fit:contain; }
+.kitchen-tile-hover-controls { position:absolute; inset:0; display:flex; align-items:center; justify-content:space-between; pointer-events:none; opacity:0; transition:opacity .15s; }
+.kitchen-tile-restored:hover .kitchen-tile-hover-controls,.kitchen-tile-restored:focus-within .kitchen-tile-hover-controls { opacity:1; }
+.kitchen-tile-hover-controls button { pointer-events:auto; width:44px; height:44px; padding:0; border:0; border-radius:0; background:#ffffffb8; color:#55585e; font:400 28px/1 'Walenza Manrope',Arial,sans-serif; }
+.journal-shell .kitchen-tile-hover-controls button:focus-visible,.journal-shell .kitchen-tile-photo-link:focus-visible { outline:2px solid #777c82; outline-offset:-3px; }
+/* Furniture keeps its original photo proportions; no permanent control panel on desktop. */
+@media(hover:hover) and (min-width:768px) {
+ .storage-visual-card>.storage-photo-unit { position:relative; }
+ .storage-visual-card>.storage-photo-unit>.storage-under-controls { position:absolute; left:0; right:0; bottom:0; opacity:0; pointer-events:none; background:#fffffff0; border:0; transition:opacity .15s; }
+ .storage-visual-card>.storage-photo-unit:hover>.storage-under-controls,.storage-visual-card>.storage-photo-unit:focus-within>.storage-under-controls { opacity:1; pointer-events:auto; }
+}
+.journal-shell .portfolio-photo-arrow { position:absolute; right:8px; bottom:8px; display:flex; align-items:center; justify-content:center; width:36px; height:36px; padding:0; border:0; border-radius:0; background:#ffffffb8; color:#333639; opacity:0; }
+.journal-shell .portfolio-project:hover .portfolio-photo-arrow,.journal-shell .portfolio-project:focus-visible .portfolio-photo-arrow { background:#ffffffb8; opacity:1; }
+@media(hover:none),(max-width:767px) { .kitchen-tile-hover-controls { opacity:.8; } .journal-shell .portfolio-photo-arrow { opacity:.8; } }
+/* Mini-catalogue navigation: one centred group, no duplicate detail arrow. */
+.journal-shell .kitchen-tile-photo .quiet-photo-controls { display:flex; justify-content:center; gap:0; min-height:44px; background:#fff; border-bottom:0; }
+.journal-shell .kitchen-tile-photo .quiet-photo-controls>span { flex:0 0 42px; min-width:42px; font-size:12px; color:#62666b; font-variant-numeric:tabular-nums; }
+.journal-shell .kitchen-tile-photo .quiet-photo-controls>button { flex:0 0 44px; width:44px; min-height:44px; padding:0; font:400 27px/1 'Walenza Manrope',Arial,sans-serif; color:#55585e; background:transparent; }
+.journal-shell .approved-kitchens .kitchen-tile-photo .photo-open-surface:focus-visible { outline:1px solid #55585e; outline-offset:-3px; }
+.journal-shell .kitchen-tile-photo .quiet-photo-controls>button:focus-visible,
+.journal-shell .approved-kitchen-tile h2 a:focus-visible { outline:2px solid #777c82; outline-offset:-3px; border-radius:2px; }
+.journal-shell .kitchen-tile-photo .photo-open-surface svg { display:block; position:absolute; right:9px; bottom:9px; width:19px; height:19px; padding:0; border-radius:0; background:none; color:#333639; opacity:0; transition:opacity .15s; }
+.kitchen-tile-photo:hover .photo-open-surface svg,
+.journal-shell .kitchen-tile-photo .photo-open-surface:focus-visible svg { opacity:1; }
+@media(hover:none),(max-width:767px) { .journal-shell .kitchen-tile-photo .photo-open-surface svg { opacity:.75; } }
+/* Photo controls belong below the image, never in floating white circles. */
+.journal-shell .approved-kitchens .approved-kitchen-tile>.kitchen-tile-photo { aspect-ratio:auto; }
+.kitchen-tile-photo>img { height:auto; aspect-ratio:3/2; object-fit:contain; }
+.journal-shell .photo-open-surface { inset:0; height:100%; padding:0; }
+.photo-under-controls,.approved-under-controls,.storage-under-controls { display:flex; align-items:center; gap:4px; min-height:44px; background:#f4f5f5; color:#333639; border-bottom:1px solid #dedee1; }
+.photo-under-controls>span { flex:1; text-align:center; font-size:12px; }
+.photo-under-controls { gap:0; }
+.photo-under-controls>span { min-width:24px; white-space:nowrap; font-size:11px; }
+.journal-shell :is(.photo-under-controls,.approved-under-controls,.storage-under-controls) button { position:static; inset:auto; transform:none; min-width:44px; min-height:44px; padding:4px 8px; border:0; border-radius:0; box-shadow:none; background:transparent; color:#333639; font-size:20px; }
+.journal-shell .approved-gallery-arrows { position:static; display:flex; align-items:center; gap:12px; pointer-events:auto; }
+.approved-gallery-arrows>span { font-size:13px; }
+.journal-shell .approved-under-controls>.approved-photo-enlarge { margin-left:auto; }
+.storage-under-controls { flex-wrap:wrap; }
+.journal-shell .storage-under-controls .storage-photo-states { position:static; flex-direction:row; flex-wrap:wrap; gap:4px; flex-basis:100%; padding:0; }
+.journal-shell .storage-under-controls .storage-photo-states button { font-size:12px; border-bottom:1px solid transparent; }
+.journal-shell .storage-under-controls .storage-photo-states button[aria-pressed=true] { border-bottom-color:#ce2634; background:transparent; color:#333639; }
+.storage-photo-states svg { width:18px; height:18px; }
+.journal-shell .storage-under-controls .storage-photo-count { position:static; padding:0 6px; background:none; border-radius:0; font-size:12px; }
+.journal-shell .storage-under-controls .storage-photo-enlarge { margin-left:auto; }
+.journal-shell .photo-fullscreen :is(.compact-photo-controls,footer) button,.journal-shell .portfolio-gallery-controls button { border-radius:2px; background:transparent; border-color:#d7d7da; }
+.journal-shell .catalog-cta,.journal-shell .materials-editorial-page .materials-final-cta.catalog-cta { background:#f4f5f5; color:#333639; border:1px solid #dedee1; }
+.journal-shell .catalog-cta :is(h2,p),.journal-shell .materials-editorial-page .materials-final-cta.catalog-cta :is(h2,p) { color:#333639; }
+.journal-shell .storage-catalog-foot { display:flex; align-items:center; justify-content:space-between; gap:16px 24px; padding:20px 0; margin-top:24px; border-top:1px solid #dedee1; }
+.journal-shell .storage-catalog-foot h2 { font-size:22px; margin:0 0 6px; }
+.journal-shell .storage-catalog-foot p { margin:0; max-width:65ch; font-size:14px; }
+@media(max-width:760px) { .journal-shell .storage-catalog-foot { flex-direction:column; align-items:flex-start; } }
+@media(max-width:350px) { .approved-related>div { grid-template-columns:1fr; } }
+.journal-shell .interior-hero-motto { position:absolute; z-index:4; top:4%; left:5%; margin:0; padding:10px 16px; max-width:90%; color:#fff; font:400 clamp(34px,3.1vw,46px)/1.2 WalenzaPrata,Georgia,serif; letter-spacing:-.02em; text-shadow:none; pointer-events:none; isolation:isolate; }
+.interior-hero-motto::before { content:none; }
+.journal-shell .interior-hero-copy { grid-template-columns:minmax(0,1fr) auto; }
+.journal-shell .interior-hero-actions { grid-row:1; align-items:stretch; }
+.journal-shell .interior-hero .interior-hero-actions .interior-hero-cta { width:210px; min-height:48px; padding:12px 18px; border-radius:28px; font-size:15px; font-weight:650; gap:14px; justify-content:space-between; }
+.journal-shell .interior-hero .interior-hero-actions .interior-hero-cta>span:last-child { display:flex; align-items:center; justify-content:center; border-left:1px solid currentColor; padding-left:12px; min-width:30px; min-height:24px; color:inherit; }
+@media(max-width:1100px) { .journal-shell .interior-hero-copy { grid-template-columns:1fr; } .journal-shell .interior-hero-actions { grid-row:auto; } }
+@media(max-width:767px) {
+ .journal-shell .interior-hero-motto { top:3%; left:3%; padding:6px; font-size:clamp(22px,6.1vw,30px); }
+ .journal-shell .interior-hero .interior-hero-actions .interior-hero-cta { width:auto; min-width:0; flex:1; min-height:46px; padding:9px 10px; font-size:13px; gap:6px; }
+ .journal-shell .interior-hero .interior-hero-actions .interior-hero-cta>span:last-child { padding-left:7px; min-width:24px; }
+}
+/* Compact kitchen information: independent columns, without empty framed panels. */
+.journal-shell .approved-kitchen-detail>article { border:0; border-radius:0; overflow:visible; }
+.journal-shell .approved-kitchen-detail .approved-kitchen-spread { gap:22px; align-items:start; }
+.journal-shell .approved-kitchen-detail .approved-gallery { border-right:0; }
+.journal-shell .approved-kitchen-detail .approved-gallery-tabs { border-bottom:0; }
+.journal-shell .approved-kitchen-detail .approved-gallery-tabs button { font:650 16px/1.35 'Walenza Manrope',Manrope,Arial,sans-serif; min-height:46px; padding:9px 10px; }
+.journal-shell .approved-kitchen-detail .approved-gallery-tabs button[aria-pressed=true] { box-shadow:inset 0 -2px #ce2634; background:#f6f7f7; }
+.journal-shell .approved-kitchen-detail .approved-specifications { background:#fff; border-right:0; border-top:1px solid #dedee1; border-bottom:1px solid #dedee1; padding:12px 0; gap:16px; }
+.journal-shell .approved-kitchen-detail .approved-specifications dl { gap:12px; }
+.journal-shell .approved-kitchen-detail .approved-specifications dl>div { padding-left:12px; }
+.journal-shell .approved-kitchen-detail .approved-factory { margin:9px 0 0; font-size:14px; }
+.journal-shell .approved-kitchen-detail .approved-scene-note { background:none; padding:0; margin:7px 0 0; color:#55585e; font-size:13px; line-height:1.5; }
+.journal-shell .approved-kitchen-detail .approved-model-heading { min-height:0; padding:0 0 14px; }
+.journal-shell .approved-kitchen-detail .approved-facade { padding:14px 0 0; }
+.journal-shell .approved-kitchen-detail .approved-shades { margin:8px 0; }
+.journal-shell .approved-kitchen-detail .approved-color-note { margin:8px 0 0; padding:0; background:none; font-size:14px; line-height:1.5; color:#55585e; }
+.journal-shell .approved-kitchen-detail .approved-kitchen-footer { display:block; padding:0; margin-top:10px; border-top:1px solid #dedee1; }
+.journal-shell .approved-kitchen-detail .approved-kitchen-footer summary { padding:10px 0; min-height:44px; font-size:15px; }
+.journal-shell .approved-kitchen-detail .approved-kitchen-footer details p { margin:0 0 12px; font-size:14px; line-height:1.55; }
+.journal-shell .approved-kitchen-detail .approved-kitchen-footer>.text-link { margin:0 0 8px; }
+@media(max-width:950px) { .journal-shell .approved-kitchen-detail .approved-gallery-tabs button { font-size:15px; } }
+@media(max-width:650px) {
+ .journal-shell .approved-kitchen-detail .approved-kitchen-spread { grid-template-areas:'title' 'gallery' 'specifications' 'facade'; gap:16px; }
+ .journal-shell .approved-kitchen-detail .approved-specifications { display:flex; flex-wrap:wrap; gap:8px 14px; padding:10px 0; }
+ .journal-shell .approved-kitchen-detail .approved-specification-content { flex-basis:100%; }
+ .journal-shell .approved-kitchen-detail .approved-specifications dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .journal-shell .approved-kitchen-detail .approved-specifications dd { font-size:15px; }
+ .journal-shell .approved-kitchen-detail .approved-facade { padding-top:0; }
+}

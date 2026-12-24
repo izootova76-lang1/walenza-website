@@ -40,6 +40,9 @@
 .salon-photo-dialog footer p{font-size:14px;line-height:1.5;margin:0}
 .salon-photo-dialog footer>div{display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:14px}
 .journal-shell .salon-editorial-page .salon-invitation{margin-top:32px}
+.salon-intro-copy .salon-dealer{font-weight:650;color:#652b40}
+.journal-shell .salon-partners p+p{margin-top:12px}
+.journal-shell .salon-partners h2{font-size:clamp(25px,2.4vw,32px)}
 @media(max-width:1050px){.salon-intro{gap:28px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.salon-team-portraits{gap:16px}.salon-team-portraits figcaption>span{font-size:16px}.salon-production-heading>p{max-width:48ch}.salon-production-heading{align-items:flex-start}}
 @media(max-width:800px){.salon-intro{grid-template-columns:1fr;gap:24px}.salon-team-portraits{max-width:600px;width:100%;justify-self:center;gap:22px}.salon-team-portraits figcaption>span{font-size:18px}.salon-intro-copy>p{max-width:none}.salon-production-heading{flex-direction:column;gap:12px}.salon-production-heading>p{max-width:none}.salon-factory-grid{gap:14px}.salon-factory-grid figcaption{font-size:13px}}
 @media(max-width:540px){

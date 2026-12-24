@@ -4,7 +4,7 @@ import { furnitureDirections, type OpenContact } from '../data/content';
 import { storageItems } from '../data/storage';
 import WardrobeCategories from '../components/WardrobeCategories';
 import { StorageCollection } from '../components/StorageCard';
-import { Arrow, Demo, SectionHeading } from '../components/UI';
+import { Arrow, SectionHeading } from '../components/UI';
 import '../storage-catalog.css';
 
 export default function StorageCatalog({ onContact }: { onContact: OpenContact }) {
@@ -29,7 +29,7 @@ export default function StorageCatalog({ onContact }: { onContact: OpenContact }
   })}</div>}
   {wardrobes && <section id="wardrobes" aria-label="Модели шкафов"><WardrobeCategories onContact={onContact} /></section>}
   {dressing && <section id="dressing" aria-label="Модели гардеробных"><StorageCollection items={storageItems.filter(item => item.kind === 'dressing')} onContact={onContact} dressing /></section>}
-  {additional && <section id="additional"><SectionHeading eyebrow="Дополнительная корпусная мебель" title="Для других комнат и привычек" /><div className="furniture-directions">{furnitureDirections.map(item => <details key={item.id} id={item.id}><summary>{item.title}<span aria-hidden="true">+</span></summary><div><Demo>Демонстрационное направление</Demo><p>{item.text}</p><button className="text-link" onClick={() => onContact({ kind: 'request', context: item.title })}>Обсудить задачу <Arrow /></button></div></details>)}</div></section>}
-  <footer className="storage-catalog-foot"><p>Визуалы предоставлены заказчиком. Названия изделий — рабочие, для согласования прототипа. Материалы, размеры и комплектация уточняются индивидуально. Стоимость — индивидуальный расчёт.</p><Link className="text-link" to="/materials">Посмотреть материалы <Arrow /></Link></footer>
+  {additional && <section id="additional"><SectionHeading eyebrow="Дополнительная корпусная мебель" title="Для других комнат и привычек" /><div className="furniture-directions">{furnitureDirections.map(item => <details key={item.id} id={item.id}><summary>{item.title}<span aria-hidden="true">+</span></summary><div><p>{item.text}</p><button className="text-link" onClick={() => onContact({ kind: 'request', context: item.title })}>Обсудить задачу <Arrow /></button></div></details>)}</div></section>}
+  {!wardrobes && !dressing && <footer className="storage-catalog-foot"><div><h2>Материалы и отделки</h2><p>Материалы, размеры и комплектация уточняются индивидуально. Стоимость — индивидуальный расчёт.</p></div><Link className="text-link" to="/materials">Посмотреть материалы <Arrow /></Link></footer>}
  </div>;
 }

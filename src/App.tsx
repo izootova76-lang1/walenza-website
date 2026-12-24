@@ -10,6 +10,7 @@ import Materials from './pages/Materials';
 import PilotCustomers from './pages/PilotCustomers';
 import AboutCompact from './pages/AboutCompact';
 import QuickContact from './components/QuickContact';
+import LegalPage from './pages/Legal';
 
 export default function App() {
   const location = useLocation();
@@ -33,6 +34,8 @@ export default function App() {
     <Route path="/promotions/:id" element={<PromotionDetail />} />
     <Route path="/about" element={compactAbout ? <AboutCompact onContact={onContact} /> : <About />} />
     <Route path="/contacts" element={<Contacts onContact={onContact} />} />
+    <Route path="/privacy" element={<LegalPage />} />
+    <Route path="/consent" element={<LegalPage consent />} />
     <Route path="*" element={<NotFound />} />
   </Routes></main><Footer /><QuickContact /><ContactDialog intent={contactIntent} onContact={onContact} onClose={() => setContactIntent(null)} /></div>;
 }

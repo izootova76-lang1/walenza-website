@@ -1,11 +1,12 @@
-// Descriptions identify photographs, not approved model names.
+// Local review only. Order, rights and factory construction await salon approval.
+// Reorder objects, not filenames; keep both IRIS views adjacent.
 export const interiorSlides = [
- { id: '01', width: 1496, height: 1051, alt: 'Белая кухня с деревянным фартуком, витринами и бордовыми креслами' },
- { id: '02', width: 1661, height: 947, alt: 'Светлая кремовая кухня с круглым столом и зелёными креслами', fit: 'contain' },
- { id: '03', width: 1498, height: 1050, alt: 'Зелёная кухня с древесными вставками, открытыми полками и встроенной техникой' },
- { id: '04', width: 1479, height: 1064, alt: 'Угловая кухня с тёмными глянцевыми верхними фасадами и светлыми нижними' },
- { id: '05', width: 1498, height: 1050, alt: 'Графитовая кухня с рифлёными фасадами и медным акцентом фартука' },
- { id: '06', width: 1480, height: 1062, alt: 'Графитово-синяя кухня с островом, деревянной боковиной и высокими шкафами' },
- { id: '07', width: 1484, height: 1060, alt: 'Голубая кухня с золотистой вытяжкой, стеклянной витриной и островом' },
- { id: '08', width: 1470, height: 1070, alt: 'Сине-белая классическая кухня с витринами и обеденным столом' },
+ { id: '04', title: 'NARA', width: 1536, height: 1024, alt: 'Светлая кухня с золотистыми светильниками и подсветкой камня' },
+ { id: '01', title: 'Градини', width: 1536, height: 1024, alt: 'Серо-голубая кухня с островом и латунной вытяжкой' },
+ { id: '02', title: 'Gina Legno', width: 1536, height: 1024, alt: 'Дубовые фасады и остров с камином' },
+ { id: '03', title: 'GRATS', width: 1536, height: 1024, alt: 'Светлая кухня с витринами и рифлёной опорой полуострова' },
+ { id: '05', title: 'Порте', width: 1536, height: 1024, alt: 'Белая кухня с деревянным фартуком и бордовыми креслами' },
+ { id: '06', title: 'IRIS · общий вид', width: 1536, height: 1024, alt: 'Кухня-гостиная с островом и двумя барными стульями' },
+ { id: '07', title: 'IRIS · остров', width: 1536, height: 1024, alt: 'Остров с мойкой и открытыми ящиками' },
 ] as const;
+export type InteriorSlide = typeof interiorSlides[number];
