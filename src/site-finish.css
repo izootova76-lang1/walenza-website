@@ -37,8 +37,7 @@
  .journal-shell .journal-footer .footer-legal { display:grid; grid-template-columns:minmax(0,1fr); gap:0; }
 }
 /* Ordinary action buttons share a compact size instead of stretching with a grid. */
-.journal-shell .button:not(.header-order-button):not(.interior-hero-cta),
-.journal-shell :is(.home-invitation>div>.text-link,.materials-kitchens-link,.storage-materials-next>.text-link,.storage-catalog-foot>.text-link,.salon-order-link) {
+.journal-shell .button:not(.header-order-button):not(.interior-hero-cta) {
  width:224px; max-width:100%; min-width:0; height:52px; min-height:52px; flex:0 0 auto; align-self:flex-start; justify-self:start;
  display:inline-flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 16px; border-radius:26px; font-size:14px; font-weight:600; line-height:1.3; white-space:normal; text-align:left;
 }
@@ -46,3 +45,18 @@
 .journal-shell .home-invitation-actions { display:flex; flex-direction:column; align-items:flex-start; }
 .journal-shell .contact-editorial-actions { display:flex; flex-wrap:wrap; align-items:flex-start; gap:10px; }
 @media(max-width:700px) { .journal-shell .home-invitation-actions { flex-direction:row; flex-wrap:wrap; } }
+/* Quiet informational transitions; request buttons and gallery controls stay distinct. */
+.journal-shell :is(.home-unified-heading>.text-link,.home-salon-copy>.text-link,.home-invitation>div>.text-link,.materials-kitchens-link,.storage-materials-next>.text-link,.storage-catalog-foot>.text-link,.salon-order-link,.storage-more,.promotion-detail-actions>a,.promotion-card-action,.materials-choice-hint,.portfolio-pocket-face .portfolio-pocket-invitation,.portfolio-file-link,.contact-strip .text-link,.interior-hero .interior-hero-actions a.interior-hero-cta:not(.interior-hero-request)) {
+ display:inline-flex; align-items:center; justify-content:flex-start; gap:10px; width:fit-content; max-width:100%; min-width:0; height:auto; min-height:44px; flex:0 0 auto; align-self:flex-start; justify-self:start;
+ padding:8px 0; border:0; border-radius:0; background:transparent; box-shadow:none; color:var(--secondary-transition-color,#333639); font-size:16px; font-weight:600; line-height:1.4; white-space:normal; text-align:left; text-decoration:none;
+}
+.journal-shell :is(.home-unified-heading>.text-link,.home-salon-copy>.text-link,.home-invitation>div>.text-link,.materials-kitchens-link,.storage-materials-next>.text-link,.storage-catalog-foot>.text-link,.salon-order-link,.storage-more,.promotion-detail-actions>a,.promotion-card-action,.materials-choice-hint,.portfolio-pocket-face .portfolio-pocket-invitation,.portfolio-file-link,.contact-strip .text-link,.interior-hero .interior-hero-actions a.interior-hero-cta:not(.interior-hero-request))>span:last-child {
+ display:inline; flex:0 0 auto; width:auto; height:auto; min-width:0; min-height:0; padding:0; border:0; border-radius:0; background:transparent; color:inherit; font-size:18px; line-height:1;
+}
+.journal-shell :is(.home-unified-heading>.text-link,.home-salon-copy>.text-link,.home-invitation>div>.text-link,.materials-kitchens-link,.storage-materials-next>.text-link,.storage-catalog-foot>.text-link,.salon-order-link,.storage-more,.promotion-detail-actions>a,.contact-strip .text-link,.interior-hero .interior-hero-actions a.interior-hero-cta:not(.interior-hero-request)):hover { text-decoration:underline; text-underline-offset:4px; }
+.journal-shell :is(.home-unified-heading>.text-link,.home-salon-copy>.text-link,.home-invitation>div>.text-link,.materials-kitchens-link,.storage-materials-next>.text-link,.storage-catalog-foot>.text-link,.salon-order-link,.storage-more,.promotion-detail-actions>a,.contact-strip .text-link,.interior-hero .interior-hero-actions a.interior-hero-cta:not(.interior-hero-request)):focus-visible { outline:2px solid currentColor; outline-offset:4px; border-radius:2px; }
+.journal-shell .contact-strip { --secondary-transition-color:#fff; }
+.journal-shell .interior-hero .interior-hero-actions a.interior-hero-cta:not(.interior-hero-request) { align-self:center; font-size:15px; }
+@media(max-width:767px) { .journal-shell .interior-hero .interior-hero-actions a.interior-hero-cta:not(.interior-hero-request) { font-size:14px; } }
+
+.journal-shell .storage-more>span:not(:last-child) { font:inherit; }
