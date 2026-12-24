@@ -6,11 +6,11 @@ import StorageModelCard from './StorageModelCard';
 import { Arrow } from './UI';
 
 type Photo = { image: string; alt: string; caption?: string };
-export function LargePhoto({ photos, selected, onChange, label, photoTarget = false, initialIndex }: { photos: Photo[]; selected: number; onChange: (index: number) => void; label: string; photoTarget?: boolean; initialIndex?: number }) {
+export function LargePhoto({ photos, selected, onChange, label, photoTarget = false, initialIndex, beforeOpen }: { photos: Photo[]; selected: number; onChange: (index: number) => void; label: string; photoTarget?: boolean; initialIndex?: number; beforeOpen?: () => boolean }) {
  const dialog = useRef<HTMLDialogElement>(null), opener = useRef<HTMLButtonElement>(null), touch = useRef<{x:number;y:number}|null>(null);
  const heading = useId();
  const move = (step: number) => onChange((selected + step + photos.length) % photos.length);
- return <><button ref={opener} type="button" className={`compact-enlarge${photoTarget ? ' photo-open-surface' : ''}`} aria-label={`Увеличить фото: ${label}`} onClick={e => { opener.current=e.currentTarget; if (initialIndex !== undefined) onChange(initialIndex); dialog.current?.showModal(); }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg></button><dialog ref={dialog} className="compact-photo-dialog photo-fullscreen" aria-labelledby={heading}
+ return <><button ref={opener} type="button" className={`compact-enlarge${photoTarget ? ' photo-open-surface' : ''}`} aria-label={`Увеличить фото: ${label}`} onClick={e => { if (beforeOpen && !beforeOpen()) return; opener.current=e.currentTarget; if (initialIndex !== undefined) onChange(initialIndex); dialog.current?.showModal(); }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg></button><dialog ref={dialog} className="compact-photo-dialog photo-fullscreen" aria-labelledby={heading}
  onClose={() => opener.current?.focus({preventScroll:true})}
  onClick={e => { if (e.target === e.currentTarget || (e.target as HTMLElement).classList.contains('full-photo-stage')) dialog.current?.close(); }}
  onKeyDown={e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); move(e.key === 'ArrowRight' ? 1 : -1); } }}>
